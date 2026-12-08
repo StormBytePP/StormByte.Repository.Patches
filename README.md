@@ -27,10 +27,15 @@ and rebuild the package with `emerge -1av =dev-db/mysql-connector-c-26.10.0`.
 
 ## libtirpc 1.3.8 with lld
 
-[Authentication symbol patch](net-libs/libtirpc-1.3.8/0001-conditionally-version-optional-auth-symbols.patch)
+The [authentication symbol patch](net-libs/libtirpc-1.3.8/0001-conditionally-version-optional-auth-symbols.patch)
 includes the TIRPC_1.3.7 authentication exports only when their implementations
-are enabled. Copy it into `/etc/portage/patches/net-libs/libtirpc-1.3.8/`
-and rebuild with `emerge -1av =net-libs/libtirpc-1.3.8`.
+are enabled. The [C23 compatibility patch](net-libs/libtirpc-1.3.8/0002-modernize-function-definitions-for-c23.patch)
+updates old-style function definitions rejected when newer Autoconf selects C23.
+Copy both patches into `/etc/portage/patches/net-libs/libtirpc-1.3.8/` and rebuild
+with `emerge -1av =net-libs/libtirpc-1.3.8`.
 
-Validated with Gentoo's patches, Clang and lld with GSSAPI disabled; the
-generated version scripts were also checked for all GSSAPI/AUTH_DES combinations.
+Validated with Gentoo's patches, Clang 22 and lld using the ebuild's GSSAPI,
+AUTH_DES and RPCDB-disabled configuration. The optional AUTH_DES and RPCDB
+sources also compile as C23 with symbol versioning disabled. With symbol
+versioning enabled, lld still rejects undefined symbols when AUTH_DES is
+enabled without GSSAPI, or RPCDB is enabled on a system providing its functions.
