@@ -1,15 +1,14 @@
 # StormByte.Repository.Patches
 StormByte's custom patches to allow gentoo system to be built with clang
 
-## libetpan 1.10.1 with C23
+## libetpan 1.10.1
 
 The [MD5 compatibility patch](net-libs/libetpan-1.10.1/0001-modernize-md5-definitions-for-c23.patch)
 replaces old-style function definitions rejected when Autoconf selects C23.
-It applies after Gentoo's patches and was validated with Clang 22, lld and the
-`ssl` USE flag enabled.
-
-On this 64-bit system, the original bundled MD5 implementation does not match
-standard MD5 test vectors. This pre-existing issue is not changed by the patch.
+The [MD5 word-size patch](net-libs/libetpan-1.10.1/0002-fix-md5-word-size.patch)
+fixes incorrect MD5 and HMAC-MD5 results on 64-bit systems and adds regression
+tests. Both apply after Gentoo's patches and were validated with Clang 22, lld
+and the `ssl` USE flag enabled.
 
 ## FFmpeg 9.1
 
