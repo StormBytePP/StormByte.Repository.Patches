@@ -1,0 +1,65 @@
+Use prototype-style definitions when Autoconf selects C23, which removed
+old-style function definitions. Preserve the existing parameter types.
+
+The MD5 implementation is derived from the RSA Data Security, Inc.
+MD5 Message-Digest Algorithm; its original notices remain in md5.c.
+
+--- a/src/data-types/md5.c
++++ b/src/data-types/md5.c
+@@ -143,2 +143 @@
+-void MD5Init (context)
+-MD5_CTX *context; /* context */
++void MD5Init (MD5_CTX *context)
+@@ -161,4 +160,2 @@
+-void MD5Update (context, input, inputLen)
+-MD5_CTX *context; /* context */
+-const unsigned char *input; /* input block */
+-unsigned int inputLen; /* length of input block */
++void MD5Update (MD5_CTX *context, const unsigned char *input,
++                unsigned int inputLen)
+@@ -207,3 +204 @@
+-void MD5Final (digest, context)
+-unsigned char digest[16]; /* message digest */
+-MD5_CTX *context; /* context */
++void MD5Final (unsigned char digest[16], MD5_CTX *context)
+@@ -240,3 +236 @@
+-static void MD5Transform (state, block)
+-UINT4 state[4];
+-const unsigned char block[64];
++static void MD5Transform (UINT4 state[4], const unsigned char block[64])
+@@ -335,4 +329,2 @@
+-static void Encode (output, input, len)
+-unsigned char *output;
+-UINT4 *input;
+-unsigned int len;
++static void Encode (unsigned char *output, UINT4 *input,
++                    unsigned int len)
+@@ -355,4 +347,2 @@
+-static void Decode (output, input, len)
+-UINT4 *output;
+-const unsigned char *input;
+-unsigned int len;
++static void Decode (UINT4 *output, const unsigned char *input,
++                    unsigned int len)
+@@ -371,4 +361,2 @@
+-static void MD5_memcpy (output, input, len)
+-POINTER output;
+-CONST_POINTER input;
+-unsigned int len;
++static void MD5_memcpy (POINTER output, CONST_POINTER input,
++                        unsigned int len)
+@@ -385,4 +373 @@
+-static void MD5_memset (output, value, len)
+-POINTER output;
+-int value;
+-unsigned int len;
++static void MD5_memset (POINTER output, int value, unsigned int len)
+@@ -506,6 +490,2 @@
+-void hmac_md5(text, text_len, key, key_len, digest)
+-const unsigned char* text; /* pointer to data stream */
+-int text_len; /* length of data stream */
+-const unsigned char* key; /* pointer to authentication key */
+-int key_len; /* length of authentication key */
+-unsigned char *digest; /* caller digest to be filled in */
++void hmac_md5(const unsigned char *text, int text_len,
++              const unsigned char *key, int key_len, unsigned char *digest)
