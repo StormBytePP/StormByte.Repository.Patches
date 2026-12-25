@@ -1,0 +1,13 @@
+--- a/include/isl/cpp.h	2026-12-25 02:06:13.695629142 +0100
++++ b/include/isl/cpp.h	2026-12-25 02:06:37.540828208 +0100
+@@ -37,6 +37,10 @@
+ #endif
+ #endif
+ 
++#if ISL_USE_EXCEPTIONS
++#include <exception>
++#endif
++
+ namespace isl {
+ 
+ class ctx {
