@@ -1,0 +1,10 @@
+--- a/dlib/global_optimization/find_max_global.h	2026-12-26 02:51:20.264798113 +0100
++++ b/dlib/global_optimization/find_max_global.h	2026-12-26 02:51:44.840784362 +0100
+@@ -6,6 +6,7 @@
+ #include "find_max_global_abstract.h"
+ #include "global_function_search.h"
+ #include "../metaprogramming.h"
++#include <atomic>
+ #include <utility>
+ #include <chrono>
+ #include <memory>
