@@ -1,0 +1,10 @@
+--- a/fontforge/woff2.cc
++++ b/fontforge/woff2.cc
+@@ -24,6 +24,7 @@
+ 
+ #include <woff2/decode.h>
+ #include <woff2/encode.h>
++#include <stdlib.h>
+ 
+ extern "C" {
+ 
