@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "David C. Manuelda" <StormByte@gmail.com>
+Date: Sat, 26 Dec 2026 15:50:00 +0100
+Subject: [PATCH] libvmaf/svm: use std::min, std::max and std::swap
+
+libc++ 23 calls swap through an unqualified lookup while relocating
+std::vector. libsvm's global swap template is then an extra candidate
+and the call is ambiguous. The same header change also retires the
+local min/max templates, which hide std::min and std::max.
+---
+ libvmaf/src/svm.cpp | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/libvmaf/src/svm.cpp b/libvmaf/src/svm.cpp
+index 94d3379d..6cb06640 100644
+--- a/libvmaf/src/svm.cpp
++++ b/libvmaf/src/svm.cpp
+@@ -11,17 +11,17 @@
+ #include <fstream>
+ #include <sstream>
+ #include <vector>
++#include <utility>
++#include <algorithm>
+ #include "svm.h"
+ int libsvm_version = LIBSVM_VERSION;
+ typedef float Qfloat;
+ typedef signed char schar;
+-#ifndef min
+-template <class T> static inline T min(T x,T y) { return (x<y)?x:y; }
+-#endif
+-#ifndef max
+-template <class T> static inline T max(T x,T y) { return (x>y)?x:y; }
+-#endif
+-template <class T> static inline void swap(T& x, T& y) { T t=x; x=y; y=t; }
++
++using std::min;
++using std::max;
++using std::swap;
++
+ template <class S, class T> static inline void clone(T*& dst, S* src, int n)
+ {
+ 	dst = new T[n];
