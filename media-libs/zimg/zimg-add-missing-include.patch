@@ -1,0 +1,7 @@
+--- a/src/zimg/api/zimg.cpp	2026-12-26 16:36:08.826332942 +0100
++++ b/src/zimg/api/zimg.cpp	2026-12-26 16:36:26.060736587 +0100
+@@ -1,3 +1,4 @@
++#include <exception>
+ #include <cmath>
+ #include <memory>
+ #include <string>
