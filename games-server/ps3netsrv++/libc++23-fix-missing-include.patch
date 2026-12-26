@@ -1,0 +1,25 @@
+From aecc30e2b1649369e6601ff09d64f9e01ed60343 Mon Sep 17 00:00:00 2001
+From: "David C. Manuelda" <StormByte@gmail.com>
+Date: Sat, 26 Dec 2026 16:10:41 +0100
+Subject: [PATCH] ps3netsrv: include <functional> for std::function
+
+libc++ does not pull std::function in transitively, so
+filesystemOperation() fails to compile.
+
+Signed-off-by: David C. Manuelda <StormByte@gmail.com>
+---
+ ps3netsrv.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ps3netsrv.cpp b/ps3netsrv.cpp
+index 4474df3..51feeb9 100644
+--- a/ps3netsrv.cpp
++++ b/ps3netsrv.cpp
+@@ -13,6 +13,7 @@
+ #include <cstring>
+ #include <fstream>
+ #include <iostream>
++#include <functional>
+ #include <type_traits>
+ #include <fcntl.h>
+ #include <sys/stat.h>
