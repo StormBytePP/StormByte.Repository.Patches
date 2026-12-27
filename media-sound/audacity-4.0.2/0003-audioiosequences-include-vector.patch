@@ -1,0 +1,12 @@
+--- a/au3/libraries/au3-mixer/AudioIOSequences.h
++++ b/au3/libraries/au3-mixer/AudioIOSequences.h
+@@ -13,6 +13,9 @@
+ #define __AUDACITY_AUDIO_IO_SEQUENCES__
+ 
+ #include "WideSampleSequence.h"
++
++#include <memory>
++#include <vector>
+ class ChannelGroup;
+ 
+ /*!
