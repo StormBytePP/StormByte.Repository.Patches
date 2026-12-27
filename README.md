@@ -89,5 +89,6 @@ It also needs the [ToChars algorithm patch](media-sound/audacity-4.0.2/0002-toch
 The [vector patch](media-sound/audacity-4.0.2/0003-include-vector.patch) includes `<vector>` in every file that uses `std::vector` without that header (547 files). Do not also keep `0003-audioiosequences-include-vector.patch`; this one replaces it.
 The [external dependency patch](media-sound/audacity-4.0.2/0004-external-deps-libcxx.patch) teaches the vst3sdk and loop-tempo-estimator recipes to apply their own libc++ fixes. Those trees are downloaded at configure time, so a direct source patch cannot reach them.
 The [algorithm patch](media-sound/audacity-4.0.2/0005-include-algorithm.patch) does the same for `<algorithm>` (`std::fill`, `std::min`, `std::sort` and the rest) in 326 files. It does not repeat `ToChars.cpp`, which 0002 already fixes, and it must be applied after 0003.
+The [VST stub patch](media-sound/audacity-4.0.2/0006-vst-stub-include.patch) fixes `vsteffectsstubmodule.cpp`, which included the real module header instead of `vsteffectsstubmodule.h`. The other stubs already include their own headers.
  Copy it into
 `/etc/portage/patches/media-sound/audacity-4.0.2/`.
