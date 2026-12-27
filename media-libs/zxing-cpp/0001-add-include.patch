@@ -1,0 +1,11 @@
+--- a/core/src/librscpp/poly.h
++++ b/core/src/librscpp/poly.h
+@@ -6,6 +6,7 @@
+ 
+ #include <algorithm>
+ #include <cassert>
++#include <cmath>
+ #include <cstddef>
+ #include <numeric>
+ #include <span>
+
