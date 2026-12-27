@@ -48,3 +48,12 @@ AUTH_DES and RPCDB-disabled configuration. The optional AUTH_DES and RPCDB
 sources also compile as C23 with symbol versioning disabled. With symbol
 versioning enabled, lld still rejects undefined symbols when AUTH_DES is
 enabled without GSSAPI, or RPCDB is enabled on a system providing its functions.
+
+## wxGTK 3.2.8.1
+
+The [Scintilla header patch](x11-libs/wxGTK-3.2.8.1/0001-scintilla-include-algorithm.patch)
+adds the C++ headers that bundled Scintilla uses and libc++ does not include
+transitively: `<algorithm>` for `std::fill`, `std::copy` and `std::replace`,
+plus `<stdexcept>`, `<string>`, `<utility>` and `<vector>` in the same files.
+Copy it into `/etc/portage/patches/x11-libs/wxGTK-3.2.8.1/` and rebuild with
+`emerge -1av =x11-libs/wxGTK-3.2.8.1-r2`.
