@@ -86,6 +86,6 @@ The [MemoryX atomic patch](media-sound/audacity-4.0.2/0001-memoryx-include-atomi
 is the 3.7.8 fix with the header's new path, `au3/libraries/au3-utility/MemoryX.h`.
 The 3.7.8 patch does not apply.
 It also needs the [ToChars algorithm patch](media-sound/audacity-4.0.2/0002-tochars-include-algorithm.patch), which includes `<algorithm>` so `std::copy` is declared under libc++.
-The [AudioIOSequences patch](media-sound/audacity-4.0.2/0003-audioiosequences-include-vector.patch) includes `<vector>` and `<memory>` in that header.
+The [vector patch](media-sound/audacity-4.0.2/0003-include-vector.patch) includes `<vector>` in every file that uses `std::vector` without that header (547 files). Do not also keep `0003-audioiosequences-include-vector.patch`; this one replaces it.
  Copy it into
 `/etc/portage/patches/media-sound/audacity-4.0.2/`.
