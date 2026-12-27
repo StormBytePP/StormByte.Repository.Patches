@@ -84,5 +84,7 @@ includes `<atomic>` in `libraries/lib-utility/MemoryX.h`. libc++ does not declar
 
 The [MemoryX atomic patch](media-sound/audacity-4.0.2/0001-memoryx-include-atomic.patch)
 is the 3.7.8 fix with the header's new path, `au3/libraries/au3-utility/MemoryX.h`.
-The 3.7.8 patch does not apply. Copy it into
+The 3.7.8 patch does not apply.
+It also needs the [ToChars algorithm patch](media-sound/audacity-4.0.2/0002-tochars-include-algorithm.patch), which includes `<algorithm>` so `std::copy` is declared under libc++.
+ Copy it into
 `/etc/portage/patches/media-sound/audacity-4.0.2/`.
