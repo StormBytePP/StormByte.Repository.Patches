@@ -72,3 +72,10 @@ The [poly2tri ostream patch](media-libs/assimp-6.0.2/0001-poly2tri-include-ostre
 includes `<ostream>` in the bundled `shapes.h`. libc++ does not declare `std::ostream` through the headers that file already includes. Copy it into
 `/etc/portage/patches/media-libs/assimp-6.0.2/` and rebuild with
 `emerge -1av =media-libs/assimp-6.0.2`.
+
+## Audacity 3.7.8
+
+The [MemoryX atomic patch](media-sound/audacity-3.7.8/0001-memoryx-include-atomic.patch)
+includes `<atomic>` in `libraries/lib-utility/MemoryX.h`. libc++ does not declare `std::atomic` through `<memory>`, so every file that includes this header fails. Copy it into
+`/etc/portage/patches/media-sound/audacity-3.7.8/` and rebuild with
+`emerge -1av =media-sound/audacity-3.7.8`.
