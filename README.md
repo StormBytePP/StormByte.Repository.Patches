@@ -79,3 +79,10 @@ The [MemoryX atomic patch](media-sound/audacity-3.7.8/0001-memoryx-include-atomi
 includes `<atomic>` in `libraries/lib-utility/MemoryX.h`. libc++ does not declare `std::atomic` through `<memory>`, so every file that includes this header fails. Copy it into
 `/etc/portage/patches/media-sound/audacity-3.7.8/` and rebuild with
 `emerge -1av =media-sound/audacity-3.7.8`.
+
+## Audacity 4.0.2
+
+The [MemoryX atomic patch](media-sound/audacity-4.0.2/0001-memoryx-include-atomic.patch)
+is the 3.7.8 fix with the header's new path, `au3/libraries/au3-utility/MemoryX.h`.
+The 3.7.8 patch does not apply. Copy it into
+`/etc/portage/patches/media-sound/audacity-4.0.2/`.
