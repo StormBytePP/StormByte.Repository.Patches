@@ -57,3 +57,11 @@ transitively: `<algorithm>` for `std::fill`, `std::copy` and `std::replace`,
 plus `<stdexcept>`, `<string>`, `<utility>` and `<vector>` in the same files.
 Copy it into `/etc/portage/patches/x11-libs/wxGTK-3.2.8.1/` and rebuild with
 `emerge -1av =x11-libs/wxGTK-3.2.8.1-r2`.
+
+## Erlang 29.0
+
+The [JIT cstdlib patch](dev-lang/erlang-29.0/0001-jit-include-cstdlib.patch)
+includes `<cstdlib>` where the JIT calls `std::abs` on integers and `std::qsort`.
+libc++ does not expose those through `<cmath>`. Copy it into
+`/etc/portage/patches/dev-lang/erlang-29.0/` and rebuild with
+`emerge -1av =dev-lang/erlang-29.0`.
