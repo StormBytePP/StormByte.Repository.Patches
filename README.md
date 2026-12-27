@@ -65,3 +65,10 @@ includes `<cstdlib>` where the JIT calls `std::abs` on integers and `std::qsort`
 libc++ does not expose those through `<cmath>`. Copy it into
 `/etc/portage/patches/dev-lang/erlang-29.0/` and rebuild with
 `emerge -1av =dev-lang/erlang-29.0`.
+
+## Assimp 6.0.2
+
+The [poly2tri ostream patch](media-libs/assimp-6.0.2/0001-poly2tri-include-ostream.patch)
+includes `<ostream>` in the bundled `shapes.h`. libc++ does not declare `std::ostream` through the headers that file already includes. Copy it into
+`/etc/portage/patches/media-libs/assimp-6.0.2/` and rebuild with
+`emerge -1av =media-libs/assimp-6.0.2`.
