@@ -92,3 +92,7 @@ The [algorithm patch](media-sound/audacity-4.0.2/0005-include-algorithm.patch) d
 The [VST stub patch](media-sound/audacity-4.0.2/0006-vst-stub-include.patch) fixes `vsteffectsstubmodule.cpp`, which included the real module header instead of `vsteffectsstubmodule.h`. The other stubs already include their own headers.
  Copy it into
 `/etc/portage/patches/media-sound/audacity-4.0.2/`.
+
+## media-libs/libsbsms
+
+[0001-buffer-include-algorithm.patch](media-libs/libsbsms-2.3.0/0001-buffer-include-algorithm.patch) includes `<algorithm>` in `buffer.h`. The header uses `min` and `max` through `using namespace std`, which libc++ does not declare otherwise.
