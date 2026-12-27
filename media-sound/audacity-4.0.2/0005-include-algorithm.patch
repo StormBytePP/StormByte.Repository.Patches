@@ -1,0 +1,3826 @@
+diff --git a/au3/libraries/au3-audacity-application-logic/AudacityApplicationLogic.cpp b/au3/libraries/au3-audacity-application-logic/AudacityApplicationLogic.cpp
+index 7707a50..6fa4b98 100644
+--- a/au3/libraries/au3-audacity-application-logic/AudacityApplicationLogic.cpp
++++ b/au3/libraries/au3-audacity-application-logic/AudacityApplicationLogic.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "AudacityApplicationLogic.h"
+ #include "au3-basic-ui/BasicUI.h"
+ #include "au3-menus/CommandManager.h"
+diff --git a/au3/libraries/au3-audio-devices/AudioIOBase.cpp b/au3/libraries/au3-audio-devices/AudioIOBase.cpp
+index d1de372..65a0ac6 100644
+--- a/au3/libraries/au3-audio-devices/AudioIOBase.cpp
++++ b/au3/libraries/au3-audio-devices/AudioIOBase.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from AudioIO.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "AudioIOBase.h"
+ 
+diff --git a/au3/libraries/au3-audio-graph/AudioGraphBuffers.cpp b/au3/libraries/au3-audio-graph/AudioGraphBuffers.cpp
+index efdaae2..1ababd2 100644
+--- a/au3/libraries/au3-audio-graph/AudioGraphBuffers.cpp
++++ b/au3/libraries/au3-audio-graph/AudioGraphBuffers.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "AudioGraphBuffers.h"
+ #include "au3-math/SampleCount.h"
+ #include <cassert>
+diff --git a/au3/libraries/au3-audio-io/PlaybackSchedule.cpp b/au3/libraries/au3-audio-io/PlaybackSchedule.cpp
+index 12ca4ee..baabb6b 100644
+--- a/au3/libraries/au3-audio-io/PlaybackSchedule.cpp
++++ b/au3/libraries/au3-audio-io/PlaybackSchedule.cpp
+@@ -8,6 +8,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include "PlaybackSchedule.h"
+ 
+ #include "au3-audio-devices/AudioIOBase.h"
+diff --git a/au3/libraries/au3-audio-io/PlaybackSchedule.h b/au3/libraries/au3-audio-io/PlaybackSchedule.h
+index 2716983..ef6b0e3 100644
+--- a/au3/libraries/au3-audio-io/PlaybackSchedule.h
++++ b/au3/libraries/au3-audio-io/PlaybackSchedule.h
+@@ -11,6 +11,7 @@
+ #ifndef __AUDACITY_PLAYBACK_SCHEDULE__
+ #define __AUDACITY_PLAYBACK_SCHEDULE__
+ 
++#include <algorithm>
+ #include "au3-utility/MemoryX.h"
+ #include "au3-utility/MessageBuffer.h"
+ #include "au3-mixer/Mix.h"
+diff --git a/au3/libraries/au3-audio-io/RingBuffer.cpp b/au3/libraries/au3-audio-io/RingBuffer.cpp
+index 26b8aac..43d1e7d 100644
+--- a/au3/libraries/au3-audio-io/RingBuffer.cpp
++++ b/au3/libraries/au3-audio-io/RingBuffer.cpp
+@@ -24,6 +24,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "RingBuffer.h"
+ #include "au3-math/Dither.h"
+ #include <cstring>
+diff --git a/au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp b/au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp
+index 46a53de..30eb76e 100644
+--- a/au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp
++++ b/au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp
+@@ -16,6 +16,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "AudioUnitEffectBase.h"
+ #include "AudioUnitInstance.h"
+ #include "au3-module-manager/ConfigInterface.h"
+diff --git a/au3/libraries/au3-audio-unit/AudioUnitInstance.cpp b/au3/libraries/au3-audio-unit/AudioUnitInstance.cpp
+index a66b738..a0db76c 100644
+--- a/au3/libraries/au3-audio-unit/AudioUnitInstance.cpp
++++ b/au3/libraries/au3-audio-unit/AudioUnitInstance.cpp
+@@ -11,6 +11,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "AudioUnitInstance.h"
+ 
+ #include <AudioToolbox/AudioUnitUtilities.h>
+diff --git a/au3/libraries/au3-audio-unit/AudioUnitUtils.cpp b/au3/libraries/au3-audio-unit/AudioUnitUtils.cpp
+index 7df0f6c..9bc9f73 100644
+--- a/au3/libraries/au3-audio-unit/AudioUnitUtils.cpp
++++ b/au3/libraries/au3-audio-unit/AudioUnitUtils.cpp
+@@ -8,6 +8,7 @@
+ 
+ ***********************************************************************/
+ 
++#include <algorithm>
+ #include "AudioUnitUtils.h"
+ #include "au3-utility/MemoryX.h"
+ 
+diff --git a/au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp b/au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp
+index 335aad4..772930b 100644
+--- a/au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp
++++ b/au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp
+@@ -11,6 +11,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "AudioUnitWrapper.h"
+ #include "au3-module-manager/ConfigInterface.h"
+ #include "au3-components/EffectInterface.h"
+diff --git a/au3/libraries/au3-builtin-effects/ChangePitchBase.cpp b/au3/libraries/au3-builtin-effects/ChangePitchBase.cpp
+index ae196c8..fb3a367 100644
+--- a/au3/libraries/au3-builtin-effects/ChangePitchBase.cpp
++++ b/au3/libraries/au3-builtin-effects/ChangePitchBase.cpp
+@@ -1,5 +1,6 @@
+ #ifdef USE_SOUNDTOUCH
+ 
++#include <algorithm>
+ #include "ChangePitchBase.h"
+ #include "au3-command-parameters/ShuttleAutomation.h"
+ #include "au3-fft/Spectrum.h"
+diff --git a/au3/libraries/au3-builtin-effects/ChangeSpeedBase.cpp b/au3/libraries/au3-builtin-effects/ChangeSpeedBase.cpp
+index 4f1b2fa..4c74755 100644
+--- a/au3/libraries/au3-builtin-effects/ChangeSpeedBase.cpp
++++ b/au3/libraries/au3-builtin-effects/ChangeSpeedBase.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "ChangeSpeedBase.h"
+ #include "au3-effects/EffectOutputTracks.h"
+ #include "au3-label-track/LabelTrack.h"
+diff --git a/au3/libraries/au3-builtin-effects/CompressorInstance.cpp b/au3/libraries/au3-builtin-effects/CompressorInstance.cpp
+index fe514f6..6d32bc8 100644
+--- a/au3/libraries/au3-builtin-effects/CompressorInstance.cpp
++++ b/au3/libraries/au3-builtin-effects/CompressorInstance.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "CompressorInstance.h"
+ #include "au3-dynamic-range-processor/CompressorProcessor.h"
+ #include "au3-utility/MathApprox.h"
+diff --git a/au3/libraries/au3-builtin-effects/ContrastBase.cpp b/au3/libraries/au3-builtin-effects/ContrastBase.cpp
+index 227e649..aec5b75 100644
+--- a/au3/libraries/au3-builtin-effects/ContrastBase.cpp
++++ b/au3/libraries/au3-builtin-effects/ContrastBase.cpp
+@@ -5,6 +5,7 @@
+   ContrastBase.cpp
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "ContrastBase.h"
+ #include "au3-basic-ui/BasicUI.h"
+ #include "au3-preferences/Prefs.h"
+diff --git a/au3/libraries/au3-builtin-effects/DistortionBase.cpp b/au3/libraries/au3-builtin-effects/DistortionBase.cpp
+index 671e848..8ac011c 100644
+--- a/au3/libraries/au3-builtin-effects/DistortionBase.cpp
++++ b/au3/libraries/au3-builtin-effects/DistortionBase.cpp
+@@ -15,6 +15,7 @@
+ \brief A WaveShaper distortion effect.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "DistortionBase.h"
+ #include "au3-command-parameters/ShuttleAutomation.h"
+ // Linux requires explicit include for std::exp, std::log, std::sin, std::pow
+diff --git a/au3/libraries/au3-builtin-effects/EqualizationBase.cpp b/au3/libraries/au3-builtin-effects/EqualizationBase.cpp
+index 62034c1..cde2517 100644
+--- a/au3/libraries/au3-builtin-effects/EqualizationBase.cpp
++++ b/au3/libraries/au3-builtin-effects/EqualizationBase.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "EqualizationBase.h"
+ #include "au3-basic-ui/BasicUI.h"
+ #include "au3-effects/EffectOutputTracks.h"
+diff --git a/au3/libraries/au3-builtin-effects/EqualizationBase.h b/au3/libraries/au3-builtin-effects/EqualizationBase.h
+index fb735e8..89e569e 100644
+--- a/au3/libraries/au3-builtin-effects/EqualizationBase.h
++++ b/au3/libraries/au3-builtin-effects/EqualizationBase.h
+@@ -3,6 +3,7 @@
+  */
+ #pragma once
+ 
++#include <algorithm>
+ #include "EqualizationCurvesList.h"
+ #include "EqualizationFilter.h"
+ #include "au3-math/SampleFormat.h"
+diff --git a/au3/libraries/au3-builtin-effects/EqualizationCurves.cpp b/au3/libraries/au3-builtin-effects/EqualizationCurves.cpp
+index bc26bc0..3985921 100644
+--- a/au3/libraries/au3-builtin-effects/EqualizationCurves.cpp
++++ b/au3/libraries/au3-builtin-effects/EqualizationCurves.cpp
+@@ -12,6 +12,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "EqualizationCurves.h"
+ #include "EqualizationParameters.h"
+ 
+diff --git a/au3/libraries/au3-builtin-effects/EqualizationCurvesList.cpp b/au3/libraries/au3-builtin-effects/EqualizationCurvesList.cpp
+index 7f2c223..57489f8 100644
+--- a/au3/libraries/au3-builtin-effects/EqualizationCurvesList.cpp
++++ b/au3/libraries/au3-builtin-effects/EqualizationCurvesList.cpp
+@@ -11,6 +11,7 @@
+    Paul Licameli split from Equalization.cpp
+ 
+  /*********************************************************************/
++#include <algorithm>
+ #include "EqualizationCurvesList.h"
+ #include "au3-basic-ui/BasicUI.h"
+ #include "EqualizationFilter.h"
+diff --git a/au3/libraries/au3-builtin-effects/FindClippingBase.cpp b/au3/libraries/au3-builtin-effects/FindClippingBase.cpp
+index 1002024..b169eab 100644
+--- a/au3/libraries/au3-builtin-effects/FindClippingBase.cpp
++++ b/au3/libraries/au3-builtin-effects/FindClippingBase.cpp
+@@ -12,6 +12,7 @@
+ \brief Locates clipping and inserts labels when found
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "FindClippingBase.h"
+ #include "au3-label-track/AnalysisTracks.h"
+ #include "au3-basic-ui/BasicUI.h"
+diff --git a/au3/libraries/au3-builtin-effects/RepeatBase.cpp b/au3/libraries/au3-builtin-effects/RepeatBase.cpp
+index d5aa736..ae4ad86 100644
+--- a/au3/libraries/au3-builtin-effects/RepeatBase.cpp
++++ b/au3/libraries/au3-builtin-effects/RepeatBase.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "RepeatBase.h"
+ #include "au3-effects/EffectOutputTracks.h"
+diff --git a/au3/libraries/au3-builtin-effects/ScienFilterBase.cpp b/au3/libraries/au3-builtin-effects/ScienFilterBase.cpp
+index 0d12195..101919e 100644
+--- a/au3/libraries/au3-builtin-effects/ScienFilterBase.cpp
++++ b/au3/libraries/au3-builtin-effects/ScienFilterBase.cpp
+@@ -20,6 +20,7 @@
+   The filter is applied using biquads
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "ScienFilterBase.h"
+ #include "au3-basic-ui/BasicUI.h"
+ #include "au3-preferences/Prefs.h"
+diff --git a/au3/libraries/au3-builtin-effects/SoundTouchBase.cpp b/au3/libraries/au3-builtin-effects/SoundTouchBase.cpp
+index e4eabf3..54189f1 100644
+--- a/au3/libraries/au3-builtin-effects/SoundTouchBase.cpp
++++ b/au3/libraries/au3-builtin-effects/SoundTouchBase.cpp
+@@ -13,6 +13,7 @@ effect that uses SoundTouch to do its processing (ChangeTempo
+ **********************************************************************/
+ 
+ #if USE_SOUNDTOUCH
++#include <algorithm>
+ #include <vector>
+ #include "SoundTouchBase.h"
+ #include "au3-effects/EffectOutputTracks.h"
+diff --git a/au3/libraries/au3-builtin-effects/TwoPassSimpleMono.cpp b/au3/libraries/au3-builtin-effects/TwoPassSimpleMono.cpp
+index 86a7ca6..e9bed01 100644
+--- a/au3/libraries/au3-builtin-effects/TwoPassSimpleMono.cpp
++++ b/au3/libraries/au3-builtin-effects/TwoPassSimpleMono.cpp
+@@ -15,6 +15,7 @@ It does the first pass on all selected tracks before going back and
+ doing the second pass over all selected tracks.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "TwoPassSimpleMono.h"
+ #include "au3-effects/EffectOutputTracks.h"
+ #include "au3-wave-track/WaveTrack.h"
+diff --git a/au3/libraries/au3-cloud-audiocom/sync/DataUploader.cpp b/au3/libraries/au3-cloud-audiocom/sync/DataUploader.cpp
+index 27c3832..44e1c75 100644
+--- a/au3/libraries/au3-cloud-audiocom/sync/DataUploader.cpp
++++ b/au3/libraries/au3-cloud-audiocom/sync/DataUploader.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "DataUploader.h"
+ 
+diff --git a/au3/libraries/au3-cloud-audiocom/sync/MixdownUploader.cpp b/au3/libraries/au3-cloud-audiocom/sync/MixdownUploader.cpp
+index abbfe22..f993421 100644
+--- a/au3/libraries/au3-cloud-audiocom/sync/MixdownUploader.cpp
++++ b/au3/libraries/au3-cloud-audiocom/sync/MixdownUploader.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "MixdownUploader.h"
+ #include "DataUploader.h"
+ #include "UploadService.h"
+diff --git a/au3/libraries/au3-cloud-audiocom/sync/WavPackCompressor.cpp b/au3/libraries/au3-cloud-audiocom/sync/WavPackCompressor.cpp
+index fc4869d..78ebb21 100644
+--- a/au3/libraries/au3-cloud-audiocom/sync/WavPackCompressor.cpp
++++ b/au3/libraries/au3-cloud-audiocom/sync/WavPackCompressor.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "WavPackCompressor.h"
+ 
+diff --git a/au3/libraries/au3-components/EffectInterface.h b/au3/libraries/au3-components/EffectInterface.h
+index 84d5bc9..8ed0b34 100644
+--- a/au3/libraries/au3-components/EffectInterface.h
++++ b/au3/libraries/au3-components/EffectInterface.h
+@@ -42,6 +42,7 @@
+ #ifndef __AUDACITY_EFFECTINTERFACE_H__
+ #define __AUDACITY_EFFECTINTERFACE_H__
+ 
++#include <algorithm>
+ #include "ComponentInterface.h"
+ #include "ComponentInterfaceSymbol.h"
+ #include "EffectAutomationParameters.h"
+diff --git a/au3/libraries/au3-crashpad-configurer/CrashpadConfigurer.cpp b/au3/libraries/au3-crashpad-configurer/CrashpadConfigurer.cpp
+index 08519a1..47e17bf 100644
+--- a/au3/libraries/au3-crashpad-configurer/CrashpadConfigurer.cpp
++++ b/au3/libraries/au3-crashpad-configurer/CrashpadConfigurer.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "CrashpadConfigurer.h"
+ 
+diff --git a/au3/libraries/au3-crypto/crypto/SHA256.cpp b/au3/libraries/au3-crypto/crypto/SHA256.cpp
+index 1604237..9add26d 100644
+--- a/au3/libraries/au3-crypto/crypto/SHA256.cpp
++++ b/au3/libraries/au3-crypto/crypto/SHA256.cpp
+@@ -6,6 +6,7 @@
+  * Based on a public domain code by Brad Conte.
+  */
+ 
++#include <algorithm>
+ #include "SHA256.h"
+ 
+ #include <cassert>
+diff --git a/au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.cpp b/au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.cpp
+index 6ca59a9..088d0a5 100644
+--- a/au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.cpp
++++ b/au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "DynamicRangeProcessorUtils.h"
+ #include <optional>
+diff --git a/au3/libraries/au3-dynamic-range-processor/tests/CompressorProcessorTests.cpp b/au3/libraries/au3-dynamic-range-processor/tests/CompressorProcessorTests.cpp
+index 4322d6f..26b7faf 100644
+--- a/au3/libraries/au3-dynamic-range-processor/tests/CompressorProcessorTests.cpp
++++ b/au3/libraries/au3-dynamic-range-processor/tests/CompressorProcessorTests.cpp
+@@ -10,6 +10,7 @@
+ **********************************************************************/
+ #pragma once
+ 
++#include <algorithm>
+ #include <vector>
+ #include "CompressorProcessor.h"
+ #include <catch2/catch.hpp>
+diff --git a/au3/libraries/au3-effects/EffectOutputTracks.cpp b/au3/libraries/au3-effects/EffectOutputTracks.cpp
+index a5123be..be3d5f3 100644
+--- a/au3/libraries/au3-effects/EffectOutputTracks.cpp
++++ b/au3/libraries/au3-effects/EffectOutputTracks.cpp
+@@ -7,6 +7,7 @@
+   Paul Licameli split from Effect.cpp and EffectBase.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "EffectOutputTracks.h"
+ #include "au3-basic-ui/BasicUI.h"
+ #include "au3-exceptions/UserException.h"
+diff --git a/au3/libraries/au3-effects/PerTrackEffect.cpp b/au3/libraries/au3-effects/PerTrackEffect.cpp
+index e672432..7a7b2a2 100644
+--- a/au3/libraries/au3-effects/PerTrackEffect.cpp
++++ b/au3/libraries/au3-effects/PerTrackEffect.cpp
+@@ -17,6 +17,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "PerTrackEffect.h"
+ #include "EffectOutputTracks.h"
+diff --git a/au3/libraries/au3-fft/SpectrumAnalyst.cpp b/au3/libraries/au3-fft/SpectrumAnalyst.cpp
+index 3565f2f..31aad03 100644
+--- a/au3/libraries/au3-fft/SpectrumAnalyst.cpp
++++ b/au3/libraries/au3-fft/SpectrumAnalyst.cpp
+@@ -22,6 +22,7 @@ and in the spectrogram spectral selection.
+   Extended range check for additional FFT windows
+ */
+ 
++#include <algorithm>
+ #include "SpectrumAnalyst.h"
+ #include "FFT.h"
+ #include "au3-utility/MemoryX.h"
+diff --git a/au3/libraries/au3-fft/SpectrumTransformer.h b/au3/libraries/au3-fft/SpectrumTransformer.h
+index cab0b5f..0af2d9a 100644
+--- a/au3/libraries/au3-fft/SpectrumTransformer.h
++++ b/au3/libraries/au3-fft/SpectrumTransformer.h
+@@ -12,6 +12,7 @@ Paul Licameli
+ #ifndef __AUDACITY_SPECTRUM_TRANSFORMER__
+ #define __AUDACITY_SPECTRUM_TRANSFORMER__
+ 
++#include <algorithm>
+ #include <cassert>
+ #include <functional>
+ #include <memory>
+diff --git a/au3/libraries/au3-import-export/ExportPluginHelpers.cpp b/au3/libraries/au3-import-export/ExportPluginHelpers.cpp
+index 8b26097..a2162a3 100644
+--- a/au3/libraries/au3-import-export/ExportPluginHelpers.cpp
++++ b/au3/libraries/au3-import-export/ExportPluginHelpers.cpp
+@@ -10,6 +10,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "ExportPluginHelpers.h"
+ #include "au3-track/Track.h"
+ #include "au3-mixer/Mix.h"
+diff --git a/au3/libraries/au3-import-export/ExportPluginHelpers.h b/au3/libraries/au3-import-export/ExportPluginHelpers.h
+index 953d885..2e83e49 100644
+--- a/au3/libraries/au3-import-export/ExportPluginHelpers.h
++++ b/au3/libraries/au3-import-export/ExportPluginHelpers.h
+@@ -12,6 +12,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <memory>
+ 
+ #include "ExportPlugin.h"
+diff --git a/au3/libraries/au3-import-export/ImportUtils.cpp b/au3/libraries/au3-import-export/ImportUtils.cpp
+index 05119b5..4e9468f 100644
+--- a/au3/libraries/au3-import-export/ImportUtils.cpp
++++ b/au3/libraries/au3-import-export/ImportUtils.cpp
+@@ -10,6 +10,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ImportUtils.h"
+ 
+diff --git a/au3/libraries/au3-import-export/LibsndfileTagger.cpp b/au3/libraries/au3-import-export/LibsndfileTagger.cpp
+index f0db993..2963350 100644
+--- a/au3/libraries/au3-import-export/LibsndfileTagger.cpp
++++ b/au3/libraries/au3-import-export/LibsndfileTagger.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "LibsndfileTagger.h"
+ #include "au3-file-formats/AcidizerTags.h"
+ 
+diff --git a/au3/libraries/au3-ladspa/LadspaEffectBase.cpp b/au3/libraries/au3-ladspa/LadspaEffectBase.cpp
+index 3be0035..200e62c 100644
+--- a/au3/libraries/au3-ladspa/LadspaEffectBase.cpp
++++ b/au3/libraries/au3-ladspa/LadspaEffectBase.cpp
+@@ -17,6 +17,7 @@
+ effects from this one class.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "LadspaEffectBase.h"       // This class's header file
+ #include "au3-module-manager/ConfigInterface.h"
+diff --git a/au3/libraries/au3-ladspa/LadspaEffectsModule.cpp b/au3/libraries/au3-ladspa/LadspaEffectsModule.cpp
+index 44ffc64..0b05427 100644
+--- a/au3/libraries/au3-ladspa/LadspaEffectsModule.cpp
++++ b/au3/libraries/au3-ladspa/LadspaEffectsModule.cpp
+@@ -11,6 +11,7 @@
+   This class implements a LADSPA Plug-in effect.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "LadspaEffectsModule.h"
+ 
+ #include "au3-module-manager/ConfigInterface.h"
+diff --git a/au3/libraries/au3-lv2/LV2EffectBase.cpp b/au3/libraries/au3-lv2/LV2EffectBase.cpp
+index 597df71..6076198 100644
+--- a/au3/libraries/au3-lv2/LV2EffectBase.cpp
++++ b/au3/libraries/au3-lv2/LV2EffectBase.cpp
+@@ -19,6 +19,7 @@
+ #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+ #endif
+ 
++#include <algorithm>
+ #include "LV2EffectBase.h"
+ #include "LV2PluginId.h"
+ #include "LV2Instance.h"
+diff --git a/au3/libraries/au3-lv2/LV2FeaturesList.cpp b/au3/libraries/au3-lv2/LV2FeaturesList.cpp
+index a922a58..d982e57 100644
+--- a/au3/libraries/au3-lv2/LV2FeaturesList.cpp
++++ b/au3/libraries/au3-lv2/LV2FeaturesList.cpp
+@@ -19,6 +19,7 @@
+ #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+ #endif
+ 
++#include <algorithm>
+ #include "LV2FeaturesList.h"
+ #include <wx/crt.h>
+ #include <wx/log.h>
+diff --git a/au3/libraries/au3-lv2/LV2Instance.cpp b/au3/libraries/au3-lv2/LV2Instance.cpp
+index 55317a3..4ad671e 100644
+--- a/au3/libraries/au3-lv2/LV2Instance.cpp
++++ b/au3/libraries/au3-lv2/LV2Instance.cpp
+@@ -19,6 +19,7 @@
+ #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+ #endif
+ 
++#include <algorithm>
+ #include "LV2Instance.h"
+ #include "LV2Wrapper.h"
+ #include "au3-exceptions/AudacityException.h"
+diff --git a/au3/libraries/au3-lv2/LV2InstanceFeaturesList.cpp b/au3/libraries/au3-lv2/LV2InstanceFeaturesList.cpp
+index 8e5b45e..2d16354 100644
+--- a/au3/libraries/au3-lv2/LV2InstanceFeaturesList.cpp
++++ b/au3/libraries/au3-lv2/LV2InstanceFeaturesList.cpp
+@@ -11,6 +11,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "LV2InstanceFeaturesList.h"
+ #include <wx/log.h>
+ 
+diff --git a/au3/libraries/au3-lv2/LV2Ports.cpp b/au3/libraries/au3-lv2/LV2Ports.cpp
+index e647a4b..9794a63 100644
+--- a/au3/libraries/au3-lv2/LV2Ports.cpp
++++ b/au3/libraries/au3-lv2/LV2Ports.cpp
+@@ -11,6 +11,7 @@
+ 
+ *********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "LV2Ports.h"
+ #include "LV2Symbols.h"
+diff --git a/au3/libraries/au3-math/Matrix.cpp b/au3/libraries/au3-math/Matrix.cpp
+index 3424525..aa4ed67 100644
+--- a/au3/libraries/au3-math/Matrix.cpp
++++ b/au3/libraries/au3-math/Matrix.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "Matrix.h"
+ 
+ #include <stdlib.h>
+diff --git a/au3/libraries/au3-math/SampleFormat.h b/au3/libraries/au3-math/SampleFormat.h
+index f9c9ac4..9041ccd 100644
+--- a/au3/libraries/au3-math/SampleFormat.h
++++ b/au3/libraries/au3-math/SampleFormat.h
+@@ -11,6 +11,7 @@
+ #ifndef __AUDACITY_SAMPLE_FORMAT__
+ #define __AUDACITY_SAMPLE_FORMAT__
+ 
++#include <algorithm>
+ #include "au3-utility/MemoryX.h"
+ 
+ //
+diff --git a/au3/libraries/au3-menus/CommandManager.cpp b/au3/libraries/au3-menus/CommandManager.cpp
+index 19b1023..e148247 100644
+--- a/au3/libraries/au3-menus/CommandManager.cpp
++++ b/au3/libraries/au3-menus/CommandManager.cpp
+@@ -54,6 +54,7 @@ CommandManager.  It holds the callback for one command.
+ \brief List of CommandListEntry.
+ 
+ *//******************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "CommandManager.h"
+ #include "CommandContext.h"
+diff --git a/au3/libraries/au3-mixer/DownmixSource.cpp b/au3/libraries/au3-mixer/DownmixSource.cpp
+index eab6b43..24dec32 100644
+--- a/au3/libraries/au3-mixer/DownmixSource.cpp
++++ b/au3/libraries/au3-mixer/DownmixSource.cpp
+@@ -10,6 +10,7 @@
+ 
+ *******************************************************************/
+ 
++#include <algorithm>
+ #include "DownmixSource.h"
+ 
+ #include "au3-audio-graph/AudioGraphChannel.h"
+diff --git a/au3/libraries/au3-mixer/DownmixStage.cpp b/au3/libraries/au3-mixer/DownmixStage.cpp
+index 744127e..ae43943 100644
+--- a/au3/libraries/au3-mixer/DownmixStage.cpp
++++ b/au3/libraries/au3-mixer/DownmixStage.cpp
+@@ -10,6 +10,7 @@
+ 
+ *******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "DownmixStage.h"
+ 
+diff --git a/au3/libraries/au3-mixer/EffectStage.cpp b/au3/libraries/au3-mixer/EffectStage.cpp
+index e06c086..b502f97 100644
+--- a/au3/libraries/au3-mixer/EffectStage.cpp
++++ b/au3/libraries/au3-mixer/EffectStage.cpp
+@@ -11,6 +11,7 @@
+   Paul Licameli split from PerTrackEffect.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "EffectStage.h"
+ #include "au3-exceptions/AudacityException.h"
+diff --git a/au3/libraries/au3-mixer/EffectStage.h b/au3/libraries/au3-mixer/EffectStage.h
+index 5c588c8..d15b419 100644
+--- a/au3/libraries/au3-mixer/EffectStage.h
++++ b/au3/libraries/au3-mixer/EffectStage.h
+@@ -15,6 +15,7 @@
+ #ifndef __AUDACITY_EFFECT_STAGE__
+ #define __AUDACITY_EFFECT_STAGE__
+ 
++#include <algorithm>
+ #include <vector>
+ #include "au3-audio-graph/AudioGraphSource.h" // to inherit
+ #include "au3-components/EffectInterface.h"
+diff --git a/au3/libraries/au3-mixer/Envelope.cpp b/au3/libraries/au3-mixer/Envelope.cpp
+index b727120..e2e2f97 100644
+--- a/au3/libraries/au3-mixer/Envelope.cpp
++++ b/au3/libraries/au3-mixer/Envelope.cpp
+@@ -27,6 +27,7 @@ a draggable point type.
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "Envelope.h"
+ 
+ #include <float.h>
+diff --git a/au3/libraries/au3-mixer/Mix.cpp b/au3/libraries/au3-mixer/Mix.cpp
+index 9274f70..f59589a 100644
+--- a/au3/libraries/au3-mixer/Mix.cpp
++++ b/au3/libraries/au3-mixer/Mix.cpp
+@@ -14,6 +14,7 @@
+ \brief Functions for doing the mixdown of the tracks.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "Mix.h"
+ #include "MixerSource.h"
+diff --git a/au3/libraries/au3-mixer/MixerOptions.cpp b/au3/libraries/au3-mixer/MixerOptions.cpp
+index f662921..e5426b6 100644
+--- a/au3/libraries/au3-mixer/MixerOptions.cpp
++++ b/au3/libraries/au3-mixer/MixerOptions.cpp
+@@ -11,6 +11,7 @@
+   Paul Licameli split from Mix.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "MixerOptions.h"
+ 
+diff --git a/au3/libraries/au3-mixer/MixerSource.cpp b/au3/libraries/au3-mixer/MixerSource.cpp
+index cadc8a3..3b1a7de 100644
+--- a/au3/libraries/au3-mixer/MixerSource.cpp
++++ b/au3/libraries/au3-mixer/MixerSource.cpp
+@@ -11,6 +11,7 @@
+   Paul Licameli split from Mix.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "MixerSource.h"
+ 
+diff --git a/au3/libraries/au3-mixer/WideSampleSource.cpp b/au3/libraries/au3-mixer/WideSampleSource.cpp
+index 385e6d3..d552e39 100644
+--- a/au3/libraries/au3-mixer/WideSampleSource.cpp
++++ b/au3/libraries/au3-mixer/WideSampleSource.cpp
+@@ -16,6 +16,7 @@
+ \brief Base class for many of the effects in Audacity.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "WideSampleSource.h"
+ 
+ #include "au3-audio-graph/AudioGraphBuffers.h"
+diff --git a/au3/libraries/au3-module-manager/ModuleManager.cpp b/au3/libraries/au3-module-manager/ModuleManager.cpp
+index 00fba39..3ba2ebc 100644
+--- a/au3/libraries/au3-module-manager/ModuleManager.cpp
++++ b/au3/libraries/au3-module-manager/ModuleManager.cpp
+@@ -18,6 +18,7 @@ i.e. an alternative to the usual interface, for Audacity.
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ModuleManager.h"
+ #include "au3-components/PluginProvider.h"
+diff --git a/au3/libraries/au3-network-manager/RequestPayload.cpp b/au3/libraries/au3-network-manager/RequestPayload.cpp
+index 2b0a871..b170819 100644
+--- a/au3/libraries/au3-network-manager/RequestPayload.cpp
++++ b/au3/libraries/au3-network-manager/RequestPayload.cpp
+@@ -8,6 +8,7 @@
+  Dmitry Vedenko
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include "RequestPayload.h"
+ 
+ #include <iterator>
+diff --git a/au3/libraries/au3-network-manager/curl/CurlResponseFactory.cpp b/au3/libraries/au3-network-manager/curl/CurlResponseFactory.cpp
+index 82e32fd..145114c 100644
+--- a/au3/libraries/au3-network-manager/curl/CurlResponseFactory.cpp
++++ b/au3/libraries/au3-network-manager/curl/CurlResponseFactory.cpp
+@@ -7,6 +7,7 @@
+ 
+  Dmitry Vedenko
+  **********************************************************************/
++#include <algorithm>
+ #include "CurlResponseFactory.h"
+ 
+ #include "CurlResponse.h"
+diff --git a/au3/libraries/au3-note-track/MIDIPlay.cpp b/au3/libraries/au3-note-track/MIDIPlay.cpp
+index da16630..525017e 100644
+--- a/au3/libraries/au3-note-track/MIDIPlay.cpp
++++ b/au3/libraries/au3-note-track/MIDIPlay.cpp
+@@ -353,6 +353,7 @@ Time (in seconds, = total_sample_count / sample_rate)
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "MIDIPlay.h"
+ #include "au3-audio-io/AudioIO.h"
+diff --git a/au3/libraries/au3-note-track/NoteTrack.cpp b/au3/libraries/au3-note-track/NoteTrack.cpp
+index 2bf4790..5ca4638 100644
+--- a/au3/libraries/au3-note-track/NoteTrack.cpp
++++ b/au3/libraries/au3-note-track/NoteTrack.cpp
+@@ -12,6 +12,7 @@
+ \brief A Track that is used for Midi notes.  (Somewhat old code).
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "NoteTrack.h"
+ 
+ #include <wx/wxcrtvararg.h>
+diff --git a/au3/libraries/au3-numeric-formats/NumericConverter.cpp b/au3/libraries/au3-numeric-formats/NumericConverter.cpp
+index afd2e9f..a016814 100644
+--- a/au3/libraries/au3-numeric-formats/NumericConverter.cpp
++++ b/au3/libraries/au3-numeric-formats/NumericConverter.cpp
+@@ -26,6 +26,7 @@ wxPrintf inspired style format string, optimised for displaying time in
+ different formats.
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "NumericConverter.h"
+ #include "NumericConverterFormats.h"
+ #include "NumericConverterRegistry.h"
+diff --git a/au3/libraries/au3-numeric-formats/NumericConverterFormatter.cpp b/au3/libraries/au3-numeric-formats/NumericConverterFormatter.cpp
+index 0ee50c9..2f6d9c5 100644
+--- a/au3/libraries/au3-numeric-formats/NumericConverterFormatter.cpp
++++ b/au3/libraries/au3-numeric-formats/NumericConverterFormatter.cpp
+@@ -8,6 +8,7 @@
+  Dmitry Vedenko
+ 
+  **********************************************************************/
++#include <algorithm>
+ #include "NumericConverterFormatter.h"
+ 
+ #include <cmath>
+diff --git a/au3/libraries/au3-nyquist-effects/NyquistBase.cpp b/au3/libraries/au3-nyquist-effects/NyquistBase.cpp
+index acc1b24..8aa8a3c 100644
+--- a/au3/libraries/au3-nyquist-effects/NyquistBase.cpp
++++ b/au3/libraries/au3-nyquist-effects/NyquistBase.cpp
+@@ -7,6 +7,7 @@
+   Dominic Mazzoni
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "NyquistBase.h"
+ #include "au3-basic-ui/BasicUI.h"
+diff --git a/au3/libraries/au3-preferences/Prefs.cpp b/au3/libraries/au3-preferences/Prefs.cpp
+index 5cf0696..6d3b754 100644
+--- a/au3/libraries/au3-preferences/Prefs.cpp
++++ b/au3/libraries/au3-preferences/Prefs.cpp
+@@ -47,6 +47,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "Prefs.h"
+ 
+diff --git a/au3/libraries/au3-preferences/tests/SettingsTestsCommon.cpp b/au3/libraries/au3-preferences/tests/SettingsTestsCommon.cpp
+index ec35a92..e7db2e7 100644
+--- a/au3/libraries/au3-preferences/tests/SettingsTestsCommon.cpp
++++ b/au3/libraries/au3-preferences/tests/SettingsTestsCommon.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <catch2/catch.hpp>
+ #include "BasicSettings.h"
+ 
+diff --git a/au3/libraries/au3-project-file-io/ProjectFileIO.cpp b/au3/libraries/au3-project-file-io/ProjectFileIO.cpp
+index 7253462..3c808a6 100644
+--- a/au3/libraries/au3-project-file-io/ProjectFileIO.cpp
++++ b/au3/libraries/au3-project-file-io/ProjectFileIO.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from AudacityProject.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ProjectFileIO.h"
+ 
+diff --git a/au3/libraries/au3-project-file-io/SqliteSampleBlock.cpp b/au3/libraries/au3-project-file-io/SqliteSampleBlock.cpp
+index 20b4a2c..8445c8c 100644
+--- a/au3/libraries/au3-project-file-io/SqliteSampleBlock.cpp
++++ b/au3/libraries/au3-project-file-io/SqliteSampleBlock.cpp
+@@ -8,6 +8,7 @@ Paul Licameli -- split from SampleBlock.cpp and SampleBlock.h
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include <float.h>
+ #include <sqlite3.h>
+diff --git a/au3/libraries/au3-project-history/UndoManager.cpp b/au3/libraries/au3-project-history/UndoManager.cpp
+index 2ef5308..f5cd4cf 100644
+--- a/au3/libraries/au3-project-history/UndoManager.cpp
++++ b/au3/libraries/au3-project-history/UndoManager.cpp
+@@ -19,6 +19,7 @@ UndoManager
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "UndoManager.h"
+ 
+ #include <wx/hashset.h>
+diff --git a/au3/libraries/au3-project/Project.cpp b/au3/libraries/au3-project/Project.cpp
+index 5a68558..4dc78d4 100644
+--- a/au3/libraries/au3-project/Project.cpp
++++ b/au3/libraries/au3-project/Project.cpp
+@@ -9,6 +9,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "Project.h"
+ 
+ #include <wx/display.h>
+diff --git a/au3/libraries/au3-realtime-effects/RealtimeEffectList.cpp b/au3/libraries/au3-realtime-effects/RealtimeEffectList.cpp
+index f31710f..572a462 100644
+--- a/au3/libraries/au3-realtime-effects/RealtimeEffectList.cpp
++++ b/au3/libraries/au3-realtime-effects/RealtimeEffectList.cpp
+@@ -6,6 +6,7 @@
+ 
+  *********************************************************************/
+ 
++#include <algorithm>
+ #include "RealtimeEffectList.h"
+ #include "RealtimeEffectState.h"
+ 
+diff --git a/au3/libraries/au3-realtime-effects/RealtimeEffectManager.cpp b/au3/libraries/au3-realtime-effects/RealtimeEffectManager.cpp
+index b718ae1..c55a967 100644
+--- a/au3/libraries/au3-realtime-effects/RealtimeEffectManager.cpp
++++ b/au3/libraries/au3-realtime-effects/RealtimeEffectManager.cpp
+@@ -7,6 +7,7 @@
+  Paul Licameli split from EffectManager.cpp
+ 
+  **********************************************************************/
++#include <algorithm>
+ #include "RealtimeEffectManager.h"
+ #include "RealtimeEffectState.h"
+ #include "au3-channel/Channel.h"
+diff --git a/au3/libraries/au3-realtime-effects/RealtimeEffectState.cpp b/au3/libraries/au3-realtime-effects/RealtimeEffectState.cpp
+index ccc9190..d4857e5 100644
+--- a/au3/libraries/au3-realtime-effects/RealtimeEffectState.cpp
++++ b/au3/libraries/au3-realtime-effects/RealtimeEffectState.cpp
+@@ -8,6 +8,7 @@
+ 
+  *********************************************************************/
+ 
++#include <algorithm>
+ #include "RealtimeEffectState.h"
+ 
+ #include <wx/arrstr.h>
+diff --git a/au3/libraries/au3-registries/Registry.cpp b/au3/libraries/au3-registries/Registry.cpp
+index aaf1dde..eacc690 100644
+--- a/au3/libraries/au3-registries/Registry.cpp
++++ b/au3/libraries/au3-registries/Registry.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from Menus.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "Registry.h"
+ 
+diff --git a/au3/libraries/au3-screen-geometry/ZoomInfo.cpp b/au3/libraries/au3-screen-geometry/ZoomInfo.cpp
+index 2e527fa..a161b44 100644
+--- a/au3/libraries/au3-screen-geometry/ZoomInfo.cpp
++++ b/au3/libraries/au3-screen-geometry/ZoomInfo.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "ZoomInfo.h"
+ 
+ #include <cassert>
+diff --git a/au3/libraries/au3-screen-geometry/ZoomInfo.h b/au3/libraries/au3-screen-geometry/ZoomInfo.h
+index ca0530e..0c6f423 100644
+--- a/au3/libraries/au3-screen-geometry/ZoomInfo.h
++++ b/au3/libraries/au3-screen-geometry/ZoomInfo.h
+@@ -11,6 +11,7 @@
+ #ifndef __AUDACITY_ZOOM_INFO__
+ #define __AUDACITY_ZOOM_INFO__
+ 
++#include <algorithm>
+ #include <cstdint>
+ #include <vector>
+ 
+diff --git a/au3/libraries/au3-sqlite-helpers/sqlite/Statement.cpp b/au3/libraries/au3-sqlite-helpers/sqlite/Statement.cpp
+index 6e1b663..95fad21 100644
+--- a/au3/libraries/au3-sqlite-helpers/sqlite/Statement.cpp
++++ b/au3/libraries/au3-sqlite-helpers/sqlite/Statement.cpp
+@@ -4,6 +4,7 @@
+  * SPDX-FileContributor: Dmitry Vedenko
+  */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "Statement.h"
+ 
+diff --git a/au3/libraries/au3-stretching-sequence/ClipTimeAndPitchSource.cpp b/au3/libraries/au3-stretching-sequence/ClipTimeAndPitchSource.cpp
+index 4518f86..3d6dc36 100644
+--- a/au3/libraries/au3-stretching-sequence/ClipTimeAndPitchSource.cpp
++++ b/au3/libraries/au3-stretching-sequence/ClipTimeAndPitchSource.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "ClipTimeAndPitchSource.h"
+ #include "ClipInterface.h"
+ 
+diff --git a/au3/libraries/au3-stretching-sequence/StretchingSequence.cpp b/au3/libraries/au3-stretching-sequence/StretchingSequence.cpp
+index 9008caf..993befc 100644
+--- a/au3/libraries/au3-stretching-sequence/StretchingSequence.cpp
++++ b/au3/libraries/au3-stretching-sequence/StretchingSequence.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "StretchingSequence.h"
+ #include "AudioSegment.h"
+diff --git a/au3/libraries/au3-stretching-sequence/tests/AudioSegmentSampleViewTest.cpp b/au3/libraries/au3-stretching-sequence/tests/AudioSegmentSampleViewTest.cpp
+index d94996d..9f32f39 100644
+--- a/au3/libraries/au3-stretching-sequence/tests/AudioSegmentSampleViewTest.cpp
++++ b/au3/libraries/au3-stretching-sequence/tests/AudioSegmentSampleViewTest.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "AudioSegmentSampleView.h"
+ 
+diff --git a/au3/libraries/au3-stretching-sequence/tests/MockSampleBlock.cpp b/au3/libraries/au3-stretching-sequence/tests/MockSampleBlock.cpp
+index b0903a3..0bc11b3 100644
+--- a/au3/libraries/au3-stretching-sequence/tests/MockSampleBlock.cpp
++++ b/au3/libraries/au3-stretching-sequence/tests/MockSampleBlock.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "MockSampleBlock.h"
+ 
+diff --git a/au3/libraries/au3-stretching-sequence/tests/TestWaveClipMaker.cpp b/au3/libraries/au3-stretching-sequence/tests/TestWaveClipMaker.cpp
+index 6d34073..3378cc8 100644
+--- a/au3/libraries/au3-stretching-sequence/tests/TestWaveClipMaker.cpp
++++ b/au3/libraries/au3-stretching-sequence/tests/TestWaveClipMaker.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "TestWaveClipMaker.h"
+ #include "AudioContainerHelper.h"
+diff --git a/au3/libraries/au3-strings/Languages.cpp b/au3/libraries/au3-strings/Languages.cpp
+index 8225006..d1b6b33 100644
+--- a/au3/libraries/au3-strings/Languages.cpp
++++ b/au3/libraries/au3-strings/Languages.cpp
+@@ -29,6 +29,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "Languages.h"
+ #include <memory>
+ #include "wxArrayStringEx.h"
+diff --git a/au3/libraries/au3-time-and-pitch/StaffPad/CircularSampleBuffer.h b/au3/libraries/au3-time-and-pitch/StaffPad/CircularSampleBuffer.h
+index 4b67c73..cb64019 100644
+--- a/au3/libraries/au3-time-and-pitch/StaffPad/CircularSampleBuffer.h
++++ b/au3/libraries/au3-time-and-pitch/StaffPad/CircularSampleBuffer.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <algorithm>
+ #include <cassert>
+ 
+ #include "VectorOps.h"
+diff --git a/au3/libraries/au3-time-and-pitch/StaffPad/VectorOps.h b/au3/libraries/au3-time-and-pitch/StaffPad/VectorOps.h
+index 7179dbf..640f7ce 100644
+--- a/au3/libraries/au3-time-and-pitch/StaffPad/VectorOps.h
++++ b/au3/libraries/au3-time-and-pitch/StaffPad/VectorOps.h
+@@ -8,6 +8,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <stdlib.h>
+ 
+ #include <complex>
+diff --git a/au3/libraries/au3-time-and-pitch/tests/StaffPadTimeAndPitchTest.cpp b/au3/libraries/au3-time-and-pitch/tests/StaffPadTimeAndPitchTest.cpp
+index fe129b6..968e805 100644
+--- a/au3/libraries/au3-time-and-pitch/tests/StaffPadTimeAndPitchTest.cpp
++++ b/au3/libraries/au3-time-and-pitch/tests/StaffPadTimeAndPitchTest.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "StaffPadTimeAndPitch.h"
+ #include "AudioContainer.h"
+diff --git a/au3/libraries/au3-time-and-pitch/tests/TimeAndPitchRealSource.h b/au3/libraries/au3-time-and-pitch/tests/TimeAndPitchRealSource.h
+index 82b3791..531cad7 100644
+--- a/au3/libraries/au3-time-and-pitch/tests/TimeAndPitchRealSource.h
++++ b/au3/libraries/au3-time-and-pitch/tests/TimeAndPitchRealSource.h
+@@ -10,6 +10,7 @@
+ **********************************************************************/
+ #pragma once
+ 
++#include <algorithm>
+ #include <vector>
+ #include "TimeAndPitchInterface.h"
+ 
+diff --git a/au3/libraries/au3-time-frequency-selection/ProjectSelectionManager.cpp b/au3/libraries/au3-time-frequency-selection/ProjectSelectionManager.cpp
+index 928411b..36bb38d 100644
+--- a/au3/libraries/au3-time-frequency-selection/ProjectSelectionManager.cpp
++++ b/au3/libraries/au3-time-frequency-selection/ProjectSelectionManager.cpp
+@@ -7,6 +7,7 @@ ProjectSelectionManager.cpp
+ Paul Licameli split from ProjectManager.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "ProjectSelectionManager.h"
+ 
+ #include "au3-project/Project.h"
+diff --git a/au3/libraries/au3-time-frequency-selection/ViewInfo.h b/au3/libraries/au3-time-frequency-selection/ViewInfo.h
+index b8cf2a4..795ece2 100644
+--- a/au3/libraries/au3-time-frequency-selection/ViewInfo.h
++++ b/au3/libraries/au3-time-frequency-selection/ViewInfo.h
+@@ -11,6 +11,7 @@
+ #ifndef __AUDACITY_VIEWINFO__
+ #define __AUDACITY_VIEWINFO__
+ 
++#include <algorithm>
+ #include <utility>
+ #include <vector>
+ #include <wx/weakref.h> // member variable
+diff --git a/au3/libraries/au3-track/ChannelAttachments.cpp b/au3/libraries/au3-track/ChannelAttachments.cpp
+index 9bdf00f..30cbb32 100644
+--- a/au3/libraries/au3-track/ChannelAttachments.cpp
++++ b/au3/libraries/au3-track/ChannelAttachments.cpp
+@@ -9,6 +9,7 @@
+   Paul Licameli split from Track.cpp
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "ChannelAttachments.h"
+ 
+ ChannelAttachment::~ChannelAttachment() = default;
+diff --git a/au3/libraries/au3-track/PendingTracks.cpp b/au3/libraries/au3-track/PendingTracks.cpp
+index ee6ad2a..ea1df98 100644
+--- a/au3/libraries/au3-track/PendingTracks.cpp
++++ b/au3/libraries/au3-track/PendingTracks.cpp
+@@ -7,6 +7,7 @@
+  Paul Licameli
+ 
+  **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "PendingTracks.h"
+ #include "au3-project/Project.h"
+diff --git a/au3/libraries/au3-track/UndoTracks.cpp b/au3/libraries/au3-track/UndoTracks.cpp
+index 9162fff..d19a43c 100644
+--- a/au3/libraries/au3-track/UndoTracks.cpp
++++ b/au3/libraries/au3-track/UndoTracks.cpp
+@@ -7,6 +7,7 @@
+  Paul Licameli
+ 
+  **********************************************************************/
++#include <algorithm>
+ #include "UndoTracks.h"
+ #include "PendingTracks.h"
+ #include "Track.h"
+diff --git a/au3/libraries/au3-utility/BufferedStreamReader.h b/au3/libraries/au3-utility/BufferedStreamReader.h
+index b45fcaa..c9b2254 100644
+--- a/au3/libraries/au3-utility/BufferedStreamReader.h
++++ b/au3/libraries/au3-utility/BufferedStreamReader.h
+@@ -10,6 +10,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <vector>
+ #include <cstddef>
+ #include <cstdint>
+diff --git a/au3/libraries/au3-utility/PackedArray.h b/au3/libraries/au3-utility/PackedArray.h
+index 478e768..ed9f323 100644
+--- a/au3/libraries/au3-utility/PackedArray.h
++++ b/au3/libraries/au3-utility/PackedArray.h
+@@ -14,6 +14,7 @@
+ #ifndef __AUDACITY_PACKED_ARRAY__
+ #define __AUDACITY_PACKED_ARRAY__
+ 
++#include <algorithm>
+ #include <type_traits>
+ 
+ #include "MemoryX.h" // for safenew
+diff --git a/au3/libraries/au3-utility/tests/MathApproxTest.cpp b/au3/libraries/au3-utility/tests/MathApproxTest.cpp
+index bc64e2b..7fa2b6f 100644
+--- a/au3/libraries/au3-utility/tests/MathApproxTest.cpp
++++ b/au3/libraries/au3-utility/tests/MathApproxTest.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "MathApprox.h"
+ #include <catch2/catch.hpp>
+diff --git a/au3/libraries/au3-viewport/Viewport.cpp b/au3/libraries/au3-viewport/Viewport.cpp
+index 3cd595e..8356525 100644
+--- a/au3/libraries/au3-viewport/Viewport.cpp
++++ b/au3/libraries/au3-viewport/Viewport.cpp
+@@ -7,6 +7,7 @@ Viewport.cpp
+ Paul Licameli split from ProjectWindow.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "Viewport.h"
+ 
+ #include "au3-basic-ui/BasicUI.h"
+diff --git a/au3/libraries/au3-vst/VSTEffectBase.cpp b/au3/libraries/au3-vst/VSTEffectBase.cpp
+index 0edbc49..535407c 100644
+--- a/au3/libraries/au3-vst/VSTEffectBase.cpp
++++ b/au3/libraries/au3-vst/VSTEffectBase.cpp
+@@ -19,6 +19,7 @@
+ 
+ *//********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "VSTEffectBase.h"
+ #include "VSTInstance.h"
+diff --git a/au3/libraries/au3-vst/VSTEffectsModule.cpp b/au3/libraries/au3-vst/VSTEffectsModule.cpp
+index 7aae468..d3b243c 100644
+--- a/au3/libraries/au3-vst/VSTEffectsModule.cpp
++++ b/au3/libraries/au3-vst/VSTEffectsModule.cpp
+@@ -10,6 +10,7 @@
+ 
+ 
+ *//********************************************************************/
++#include <algorithm>
+ #include "VSTEffectsModule.h"
+ 
+ #include "au3-module-manager/ModuleManager.h"
+diff --git a/au3/libraries/au3-vst/VSTInstance.cpp b/au3/libraries/au3-vst/VSTInstance.cpp
+index d16620f..f815e56 100644
+--- a/au3/libraries/au3-vst/VSTInstance.cpp
++++ b/au3/libraries/au3-vst/VSTInstance.cpp
+@@ -10,6 +10,7 @@
+ 
+ 
+ *//********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "VSTInstance.h"
+ 
+diff --git a/au3/libraries/au3-vst3/VST3EffectBase.cpp b/au3/libraries/au3-vst3/VST3EffectBase.cpp
+index cbc5fb6..fd9777b 100644
+--- a/au3/libraries/au3-vst3/VST3EffectBase.cpp
++++ b/au3/libraries/au3-vst3/VST3EffectBase.cpp
+@@ -12,6 +12,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "VST3EffectBase.h"
+ 
+ #include <public.sdk/source/vst/hosting/module.h>
+diff --git a/au3/libraries/au3-vst3/VST3EffectsModule.cpp b/au3/libraries/au3-vst3/VST3EffectsModule.cpp
+index 45c42ce..e231454 100644
+--- a/au3/libraries/au3-vst3/VST3EffectsModule.cpp
++++ b/au3/libraries/au3-vst3/VST3EffectsModule.cpp
+@@ -10,6 +10,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "VST3EffectsModule.h"
+ 
+ #include <chrono>
+diff --git a/au3/libraries/au3-vst3/VST3Instance.cpp b/au3/libraries/au3-vst3/VST3Instance.cpp
+index 2a8a4e7..2af4705 100644
+--- a/au3/libraries/au3-vst3/VST3Instance.cpp
++++ b/au3/libraries/au3-vst3/VST3Instance.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "VST3Instance.h"
+ 
+ #include <public.sdk/source/vst/utility/uid.h>
+diff --git a/au3/libraries/au3-wave-track-fft/TrackSpectrumTransformer.cpp b/au3/libraries/au3-wave-track-fft/TrackSpectrumTransformer.cpp
+index 29bbcad..0ae4f6e 100644
+--- a/au3/libraries/au3-wave-track-fft/TrackSpectrumTransformer.cpp
++++ b/au3/libraries/au3-wave-track-fft/TrackSpectrumTransformer.cpp
+@@ -7,6 +7,7 @@ TrackSpectrumTransformer.cpp
+ Paul Licameli
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "TrackSpectrumTransformer.h"
+ 
+ #include "au3-wave-track/WaveTrack.h"
+diff --git a/au3/libraries/au3-wave-track-paint/waveform/WaveBitmapCache.cpp b/au3/libraries/au3-wave-track-paint/waveform/WaveBitmapCache.cpp
+index dceb6d1..d034932 100644
+--- a/au3/libraries/au3-wave-track-paint/waveform/WaveBitmapCache.cpp
++++ b/au3/libraries/au3-wave-track-paint/waveform/WaveBitmapCache.cpp
+@@ -8,6 +8,7 @@
+   Dmitry Vedenko
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "WaveBitmapCache.h"
+ 
+ #include <cassert>
+diff --git a/au3/libraries/au3-wave-track/WaveChannelUtilities.cpp b/au3/libraries/au3-wave-track/WaveChannelUtilities.cpp
+index b4f2570..aabac13 100644
+--- a/au3/libraries/au3-wave-track/WaveChannelUtilities.cpp
++++ b/au3/libraries/au3-wave-track/WaveChannelUtilities.cpp
+@@ -8,6 +8,7 @@
+   Paul Licameli
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "WaveChannelUtilities.h"
+ #include "au3-stretching-sequence/PlaybackDirection.h"
+diff --git a/au3/libraries/au3-wave-track/WaveChannelViewConstants.cpp b/au3/libraries/au3-wave-track/WaveChannelViewConstants.cpp
+index 0284979..5e9013d 100644
+--- a/au3/libraries/au3-wave-track/WaveChannelViewConstants.cpp
++++ b/au3/libraries/au3-wave-track/WaveChannelViewConstants.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from class WaveTrack
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "au3-strings/Internat.h"
+ #include "WaveChannelViewConstants.h"
+diff --git a/au3/libraries/au3-wave-track/WaveClip.cpp b/au3/libraries/au3-wave-track/WaveClip.cpp
+index 1a21342..a0adf15 100644
+--- a/au3/libraries/au3-wave-track/WaveClip.cpp
++++ b/au3/libraries/au3-wave-track/WaveClip.cpp
+@@ -13,6 +13,7 @@
+ \brief This allows multiple clips to be a part of one WaveTrack.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "WaveClip.h"
+ 
+ #include <math.h>
+diff --git a/au3/libraries/au3-wave-track/WaveClipUtilities.cpp b/au3/libraries/au3-wave-track/WaveClipUtilities.cpp
+index d4dfbca..92cee05 100644
+--- a/au3/libraries/au3-wave-track/WaveClipUtilities.cpp
++++ b/au3/libraries/au3-wave-track/WaveClipUtilities.cpp
+@@ -8,6 +8,7 @@
+   Paul Licameli split from WaveClip.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "WaveClipUtilities.h"
+ #include "WaveClip.h"
+ #include <cmath>
+diff --git a/au3/modules/import-export/mod-ffmpeg/FFmpegPresets.cpp b/au3/modules/import-export/mod-ffmpeg/FFmpegPresets.cpp
+index 274a929..72d6c21 100644
+--- a/au3/modules/import-export/mod-ffmpeg/FFmpegPresets.cpp
++++ b/au3/modules/import-export/mod-ffmpeg/FFmpegPresets.cpp
+@@ -13,6 +13,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "FFmpegPresets.h"
+ 
+ #include <wx/spinctrl.h>
+diff --git a/au3/modules/import-export/mod-ffmpeg/ImportFFmpeg.cpp b/au3/modules/import-export/mod-ffmpeg/ImportFFmpeg.cpp
+index 22bfc9e..2ff2d61 100644
+--- a/au3/modules/import-export/mod-ffmpeg/ImportFFmpeg.cpp
++++ b/au3/modules/import-export/mod-ffmpeg/ImportFFmpeg.cpp
+@@ -20,6 +20,7 @@ Licensed under the GNU General Public License v2 or later
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ImportFFmpeg.h"
+ 
+diff --git a/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/wrappers/AVCodecContextWrapper.cpp b/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/wrappers/AVCodecContextWrapper.cpp
+index 37f09a4..a006064 100644
+--- a/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/wrappers/AVCodecContextWrapper.cpp
++++ b/au3/modules/import-export/mod-ffmpeg/lib-ffmpeg-support/wrappers/AVCodecContextWrapper.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "AVCodecContextWrapper.h"
+ 
+diff --git a/au3/modules/import-export/mod-flac/ExportFLAC.cpp b/au3/modules/import-export/mod-flac/ExportFLAC.cpp
+index ee69505..d32f3b3 100644
+--- a/au3/modules/import-export/mod-flac/ExportFLAC.cpp
++++ b/au3/modules/import-export/mod-flac/ExportFLAC.cpp
+@@ -14,6 +14,7 @@ Joshua Haberman
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ExportFLAC.h"
+ 
+diff --git a/au3/modules/import-export/mod-mp3/ExportMP3.cpp b/au3/modules/import-export/mod-mp3/ExportMP3.cpp
+index 97eadde..d2f0eae 100644
+--- a/au3/modules/import-export/mod-mp3/ExportMP3.cpp
++++ b/au3/modules/import-export/mod-mp3/ExportMP3.cpp
+@@ -59,6 +59,7 @@
+ 
+ *//********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ExportMP3.h"
+ 
+diff --git a/au3/modules/import-export/mod-ogg/ImportOGG.cpp b/au3/modules/import-export/mod-ogg/ImportOGG.cpp
+index 10e5995..387c2e0 100644
+--- a/au3/modules/import-export/mod-ogg/ImportOGG.cpp
++++ b/au3/modules/import-export/mod-ogg/ImportOGG.cpp
+@@ -28,6 +28,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "ImportOGG.h"
+ 
+ #include <wx/log.h>
+diff --git a/au3/modules/import-export/mod-opus/ExportOpus.cpp b/au3/modules/import-export/mod-opus/ExportOpus.cpp
+index ddebfdb..06af9a2 100644
+--- a/au3/modules/import-export/mod-opus/ExportOpus.cpp
++++ b/au3/modules/import-export/mod-opus/ExportOpus.cpp
+@@ -10,6 +10,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ExportOpus.h"
+ 
+diff --git a/au3/modules/import-export/mod-opus/ExportOpus.h b/au3/modules/import-export/mod-opus/ExportOpus.h
+index ac6efaa..b135b31 100644
+--- a/au3/modules/import-export/mod-opus/ExportOpus.h
++++ b/au3/modules/import-export/mod-opus/ExportOpus.h
+@@ -4,6 +4,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <vector>
+ #include "au3-import-export/Export.h"
+ #include "au3-import-export/ExportPluginHelpers.h"
+diff --git a/au3/modules/import-export/mod-pcm/ExportPCM.cpp b/au3/modules/import-export/mod-pcm/ExportPCM.cpp
+index 9843b89..edd360b 100644
+--- a/au3/modules/import-export/mod-pcm/ExportPCM.cpp
++++ b/au3/modules/import-export/mod-pcm/ExportPCM.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include <wx/defs.h>
+ 
+diff --git a/au3/modules/import-export/mod-wavpack/ExportWavPack.cpp b/au3/modules/import-export/mod-wavpack/ExportWavPack.cpp
+index 6035168..d273e9d 100644
+--- a/au3/modules/import-export/mod-wavpack/ExportWavPack.cpp
++++ b/au3/modules/import-export/mod-wavpack/ExportWavPack.cpp
+@@ -14,6 +14,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "au3-import-export/Export.h"
+ #include "au3-files/wxFileNameWrapper.h"
+diff --git a/au3/modules/sharing/mod-cloud-audiocom/CloudProjectOpenUtils.cpp b/au3/modules/sharing/mod-cloud-audiocom/CloudProjectOpenUtils.cpp
+index 071ec13..c21f395 100644
+--- a/au3/modules/sharing/mod-cloud-audiocom/CloudProjectOpenUtils.cpp
++++ b/au3/modules/sharing/mod-cloud-audiocom/CloudProjectOpenUtils.cpp
+@@ -8,6 +8,7 @@
+   Dmitry Vedenko
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "CloudProjectOpenUtils.h"
+ 
+ #include <wx/log.h>
+diff --git a/au3/modules/sharing/mod-cloud-audiocom/ui/UserImage.cpp b/au3/modules/sharing/mod-cloud-audiocom/ui/UserImage.cpp
+index 69d6434..e2db9cc 100644
+--- a/au3/modules/sharing/mod-cloud-audiocom/ui/UserImage.cpp
++++ b/au3/modules/sharing/mod-cloud-audiocom/ui/UserImage.cpp
+@@ -8,6 +8,7 @@
+   Dmitry Vedenko
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "UserImage.h"
+ 
+ #include <memory>
+diff --git a/au3/modules/sharing/mod-cloud-audiocom/ui/dialogs/ShareAudioDialog.cpp b/au3/modules/sharing/mod-cloud-audiocom/ui/dialogs/ShareAudioDialog.cpp
+index 25cf28e..1bb1d71 100644
+--- a/au3/modules/sharing/mod-cloud-audiocom/ui/dialogs/ShareAudioDialog.cpp
++++ b/au3/modules/sharing/mod-cloud-audiocom/ui/dialogs/ShareAudioDialog.cpp
+@@ -8,6 +8,7 @@
+   Dmitry Vedenko
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "ShareAudioDialog.h"
+ 
+ #include <cassert>
+diff --git a/au3/src/AdornedRulerPanel.cpp b/au3/src/AdornedRulerPanel.cpp
+index 08d6c0d..ba51cb5 100644
+--- a/au3/src/AdornedRulerPanel.cpp
++++ b/au3/src/AdornedRulerPanel.cpp
+@@ -18,6 +18,7 @@
+ 
+ *//******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "AdornedRulerPanel.h"
+ 
+diff --git a/au3/src/BatchCommands.cpp b/au3/src/BatchCommands.cpp
+index ea47894..3d2bee1 100644
+--- a/au3/src/BatchCommands.cpp
++++ b/au3/src/BatchCommands.cpp
+@@ -16,6 +16,7 @@ processing.  See also MacrosWindow and ApplyMacroDialog.
+ *//*******************************************************************/
+ #define wxLOG_COMPONENT "MacroCommands"
+ 
++#include <algorithm>
+ #include <vector>
+ #include "BatchCommands.h"
+ #include "DoEffect.h"
+diff --git a/au3/src/BatchProcessDialog.cpp b/au3/src/BatchProcessDialog.cpp
+index 3e9e4ee..8a28600 100644
+--- a/au3/src/BatchProcessDialog.cpp
++++ b/au3/src/BatchProcessDialog.cpp
+@@ -13,6 +13,7 @@
+ \brief Shows progress in executing commands in MacroCommands.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "BatchProcessDialog.h"
+ #include "DoEffect.h"
+ 
+diff --git a/au3/src/Benchmark.cpp b/au3/src/Benchmark.cpp
+index dd934b5..2443920 100644
+--- a/au3/src/Benchmark.cpp
++++ b/au3/src/Benchmark.cpp
+@@ -14,6 +14,7 @@ of sample block storage.
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "Benchmark.h"
+ 
+ #include <wx/app.h>
+diff --git a/au3/src/CellularPanel.cpp b/au3/src/CellularPanel.cpp
+index 22c4eae..9d2197b 100644
+--- a/au3/src/CellularPanel.cpp
++++ b/au3/src/CellularPanel.cpp
+@@ -27,6 +27,7 @@
+ 
+ *//*****************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "CellularPanel.h"
+ 
+diff --git a/au3/src/CommonCommandFlags.cpp b/au3/src/CommonCommandFlags.cpp
+index 8a8a41f..7d14b97 100644
+--- a/au3/src/CommonCommandFlags.cpp
++++ b/au3/src/CommonCommandFlags.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from Menus.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "CommonCommandFlags.h"
+ 
+ #include <wx/frame.h>
+diff --git a/au3/src/JournalWindowPaths.cpp b/au3/src/JournalWindowPaths.cpp
+index 85a064c..17896ca 100644
+--- a/au3/src/JournalWindowPaths.cpp
++++ b/au3/src/JournalWindowPaths.cpp
+@@ -8,6 +8,7 @@
+ 
+ *********************************************************************/
+ 
++#include <algorithm>
+ #include "JournalWindowPaths.h"
+ 
+ #include <wx/stattext.h>
+diff --git a/au3/src/MovableControl.cpp b/au3/src/MovableControl.cpp
+index 1d3d25f..84adec2 100644
+--- a/au3/src/MovableControl.cpp
++++ b/au3/src/MovableControl.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "MovableControl.h"
+ #include <wx/sizer.h>
+ #include <wx/wupdlock.h>
+diff --git a/au3/src/PluginDataModel.cpp b/au3/src/PluginDataModel.cpp
+index 1dd1d62..5b1e4c1 100644
+--- a/au3/src/PluginDataModel.cpp
++++ b/au3/src/PluginDataModel.cpp
+@@ -7,6 +7,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "PluginDataModel.h"
+ 
+ #include "ModuleManager.h"
+diff --git a/au3/src/PluginRegistrationDialog.cpp b/au3/src/PluginRegistrationDialog.cpp
+index c8d5b19..b169f2f 100644
+--- a/au3/src/PluginRegistrationDialog.cpp
++++ b/au3/src/PluginRegistrationDialog.cpp
+@@ -7,6 +7,7 @@
+   Paul Licameli split from PluginManager.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "PluginRegistrationDialog.h"
+ 
+diff --git a/au3/src/ProjectFileManager.cpp b/au3/src/ProjectFileManager.cpp
+index cacf660..d309b4d 100644
+--- a/au3/src/ProjectFileManager.cpp
++++ b/au3/src/ProjectFileManager.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from AudacityProject.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ProjectFileManager.h"
+ 
+diff --git a/au3/src/ProjectWindow.cpp b/au3/src/ProjectWindow.cpp
+index 19d5a4b..28915ff 100644
+--- a/au3/src/ProjectWindow.cpp
++++ b/au3/src/ProjectWindow.cpp
+@@ -7,6 +7,7 @@ ProjectWindow.cpp
+ Paul Licameli split from AudacityProject.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "ProjectWindow.h"
+ 
+diff --git a/au3/src/RealtimeEffectPanel.cpp b/au3/src/RealtimeEffectPanel.cpp
+index 2cacb29..deb8b13 100644
+--- a/au3/src/RealtimeEffectPanel.cpp
++++ b/au3/src/RealtimeEffectPanel.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "RealtimeEffectPanel.h"
+ 
+diff --git a/au3/src/ScrubState.cpp b/au3/src/ScrubState.cpp
+index 24774f3..58a7ad2 100644
+--- a/au3/src/ScrubState.cpp
++++ b/au3/src/ScrubState.cpp
+@@ -8,6 +8,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include "ScrubState.h"
+ #include "AudioIO.h"
+ #include "Mix.h"
+diff --git a/au3/src/SelectUtilities.cpp b/au3/src/SelectUtilities.cpp
+index a64c68f..9e94412 100644
+--- a/au3/src/SelectUtilities.cpp
++++ b/au3/src/SelectUtilities.cpp
+@@ -8,6 +8,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include "SelectUtilities.h"
+ 
+ #include <wx/frame.h>
+diff --git a/au3/src/SpectralDataDialog.cpp b/au3/src/SpectralDataDialog.cpp
+index 01233e6..d512565 100644
+--- a/au3/src/SpectralDataDialog.cpp
++++ b/au3/src/SpectralDataDialog.cpp
+@@ -15,6 +15,7 @@
+ 
+ #ifdef EXPERIMENTAL_BRUSH_TOOL
+ 
++#include <algorithm>
+ #include <type_traits>
+ 
+ #include <wx/app.h>
+diff --git a/au3/src/SpectralDataManager.cpp b/au3/src/SpectralDataManager.cpp
+index 4290780..30c946a 100644
+--- a/au3/src/SpectralDataManager.cpp
++++ b/au3/src/SpectralDataManager.cpp
+@@ -13,6 +13,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include <iostream>
+ #include "FFT.h"
+diff --git a/au3/src/TagsEditor.cpp b/au3/src/TagsEditor.cpp
+index 59f7366..5b8cae6 100644
+--- a/au3/src/TagsEditor.cpp
++++ b/au3/src/TagsEditor.cpp
+@@ -8,6 +8,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "TagsEditor.h"
+ 
+diff --git a/au3/src/TimerRecordDialog.cpp b/au3/src/TimerRecordDialog.cpp
+index f9d6de4..3fe11cc 100644
+--- a/au3/src/TimerRecordDialog.cpp
++++ b/au3/src/TimerRecordDialog.cpp
+@@ -18,6 +18,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "TimerRecordDialog.h"
+ 
+ #include "FileNames.h"
+diff --git a/au3/src/TrackArt.cpp b/au3/src/TrackArt.cpp
+index 3cc2ab3..8c28b2b 100644
+--- a/au3/src/TrackArt.cpp
++++ b/au3/src/TrackArt.cpp
+@@ -8,6 +8,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "TrackArt.h"
+ 
+ #include "AColor.h"
+diff --git a/au3/src/TransportUtilities.cpp b/au3/src/TransportUtilities.cpp
+index 97ebca4..6688e7f 100644
+--- a/au3/src/TransportUtilities.cpp
++++ b/au3/src/TransportUtilities.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "TransportUtilities.h"
+ 
+ #include <thread>
+diff --git a/au3/src/commands/CompareAudioCommand.cpp b/au3/src/commands/CompareAudioCommand.cpp
+index a1c94ae..23c5d32 100644
+--- a/au3/src/commands/CompareAudioCommand.cpp
++++ b/au3/src/commands/CompareAudioCommand.cpp
+@@ -18,6 +18,7 @@ threshold of difference in two selected tracks
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "CompareAudioCommand.h"
+ 
+ #include "CommandDispatch.h"
+diff --git a/au3/src/commands/ImportExportCommands.cpp b/au3/src/commands/ImportExportCommands.cpp
+index c8264f1..04727c7 100644
+--- a/au3/src/commands/ImportExportCommands.cpp
++++ b/au3/src/commands/ImportExportCommands.cpp
+@@ -14,6 +14,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "ImportExportCommands.h"
+ 
+ #include "CommandDispatch.h"
+diff --git a/au3/src/commands/SetTrackInfoCommand.cpp b/au3/src/commands/SetTrackInfoCommand.cpp
+index 54ffbfb..bf4d6e9 100644
+--- a/au3/src/commands/SetTrackInfoCommand.cpp
++++ b/au3/src/commands/SetTrackInfoCommand.cpp
+@@ -34,6 +34,7 @@ SetTrackAudioConmmand and SetTrackVisualsCommand.
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "SetTrackInfoCommand.h"
+ 
+ #include "CommandDispatch.h"
+diff --git a/au3/src/effects/Amplify.cpp b/au3/src/effects/Amplify.cpp
+index 91160ce..f7c7c8c 100644
+--- a/au3/src/effects/Amplify.cpp
++++ b/au3/src/effects/Amplify.cpp
+@@ -18,6 +18,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "Amplify.h"
+ #include "EffectEditor.h"
+ #include "LoadEffects.h"
+diff --git a/au3/src/effects/AutoDuck.cpp b/au3/src/effects/AutoDuck.cpp
+index 4243efe..98d0522 100644
+--- a/au3/src/effects/AutoDuck.cpp
++++ b/au3/src/effects/AutoDuck.cpp
+@@ -7,6 +7,7 @@
+   Markus Meyer
+ 
+ *******************************************************************/
++#include <algorithm>
+ #include "AutoDuck.h"
+ #include "EffectEditor.h"
+ #include "LoadEffects.h"
+diff --git a/au3/src/effects/ChangeSpeed.cpp b/au3/src/effects/ChangeSpeed.cpp
+index db63ba1..5c0427a 100644
+--- a/au3/src/effects/ChangeSpeed.cpp
++++ b/au3/src/effects/ChangeSpeed.cpp
+@@ -13,6 +13,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "ChangeSpeed.h"
+ #include "ConfigInterface.h"
+ #include "EffectEditor.h"
+diff --git a/au3/src/effects/DynamicRangeProcessorEditor.cpp b/au3/src/effects/DynamicRangeProcessorEditor.cpp
+index 93cdb9c..fbd5fcc 100644
+--- a/au3/src/effects/DynamicRangeProcessorEditor.cpp
++++ b/au3/src/effects/DynamicRangeProcessorEditor.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "DynamicRangeProcessorEditor.h"
+ #include "AllThemeResources.h"
+diff --git a/au3/src/effects/DynamicRangeProcessorHistoryPanel.cpp b/au3/src/effects/DynamicRangeProcessorHistoryPanel.cpp
+index 9858834..581e24c 100644
+--- a/au3/src/effects/DynamicRangeProcessorHistoryPanel.cpp
++++ b/au3/src/effects/DynamicRangeProcessorHistoryPanel.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "DynamicRangeProcessorHistoryPanel.h"
+ #include "AColor.h"
+diff --git a/au3/src/effects/DynamicRangeProcessorPanelCommon.cpp b/au3/src/effects/DynamicRangeProcessorPanelCommon.cpp
+index 3cdd92c..c9efaca 100644
+--- a/au3/src/effects/DynamicRangeProcessorPanelCommon.cpp
++++ b/au3/src/effects/DynamicRangeProcessorPanelCommon.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "DynamicRangeProcessorPanelCommon.h"
+ #include "wxPanelWrapper.h"
+ #include <wx/dcclient.h>
+diff --git a/au3/src/effects/DynamicRangeProcessorTransferFunctionPanel.cpp b/au3/src/effects/DynamicRangeProcessorTransferFunctionPanel.cpp
+index 2a45265..de37090 100644
+--- a/au3/src/effects/DynamicRangeProcessorTransferFunctionPanel.cpp
++++ b/au3/src/effects/DynamicRangeProcessorTransferFunctionPanel.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "DynamicRangeProcessorTransferFunctionPanel.h"
+ #include "AColor.h"
+diff --git a/au3/src/effects/EffectPreview.cpp b/au3/src/effects/EffectPreview.cpp
+index 62ac125..05bdbf3 100644
+--- a/au3/src/effects/EffectPreview.cpp
++++ b/au3/src/effects/EffectPreview.cpp
+@@ -11,6 +11,7 @@
+   Paul Licameli split from EffectBase.cpp
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "EffectPreview.h"
+ #include "EffectBase.h"
+ 
+diff --git a/au3/src/effects/EffectUI.cpp b/au3/src/effects/EffectUI.cpp
+index 0c60ce0..4bd8a0e 100644
+--- a/au3/src/effects/EffectUI.cpp
++++ b/au3/src/effects/EffectUI.cpp
+@@ -10,6 +10,7 @@
+   License: GPL v2 or later.  See License.txt.
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "EffectUI.h"
+ #include "Effect.h"
+ #include "StatefulEffectUIServices.h"
+diff --git a/au3/src/effects/Limiter.cpp b/au3/src/effects/Limiter.cpp
+index 6a3be25..c259954 100644
+--- a/au3/src/effects/Limiter.cpp
++++ b/au3/src/effects/Limiter.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "Limiter.h"
+ #include "CompressorInstance.h" // A limiter is just a compressor with hard-coded parameters.
+ #include "DynamicRangeProcessorDummyOutputs.h"
+diff --git a/au3/src/effects/NoiseReduction.cpp b/au3/src/effects/NoiseReduction.cpp
+index a571ce1..794ec92 100644
+--- a/au3/src/effects/NoiseReduction.cpp
++++ b/au3/src/effects/NoiseReduction.cpp
+@@ -12,6 +12,7 @@
+ *******************************************************************//**
+ */
+ 
++#include <algorithm>
+ #include "NoiseReduction.h"
+ 
+ #include "LoadEffects.h"
+diff --git a/au3/src/effects/Reverb.cpp b/au3/src/effects/Reverb.cpp
+index b563222..d34f401 100644
+--- a/au3/src/effects/Reverb.cpp
++++ b/au3/src/effects/Reverb.cpp
+@@ -13,6 +13,7 @@
+ \brief A reverberation effect
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "Reverb.h"
+ #include "EffectEditor.h"
+ #include "LoadEffects.h"
+diff --git a/au3/src/effects/VST3/VST3ParametersWindow.cpp b/au3/src/effects/VST3/VST3ParametersWindow.cpp
+index b217819..4e07043 100644
+--- a/au3/src/effects/VST3/VST3ParametersWindow.cpp
++++ b/au3/src/effects/VST3/VST3ParametersWindow.cpp
+@@ -10,6 +10,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "VST3ParametersWindow.h"
+ 
+ #include <pluginterfaces/vst/ivsteditcontroller.h>
+diff --git a/au3/src/effects/ladspa/LadspaEditor.cpp b/au3/src/effects/ladspa/LadspaEditor.cpp
+index 3a9a24d..f1e778e 100644
+--- a/au3/src/effects/ladspa/LadspaEditor.cpp
++++ b/au3/src/effects/ladspa/LadspaEditor.cpp
+@@ -9,6 +9,7 @@
+   Paul Licameli split from LadspaEffect.cpp
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "LadspaEditor.h"
+ 
+ #include <float.h>
+diff --git a/au3/src/effects/lv2/LV2Editor.cpp b/au3/src/effects/lv2/LV2Editor.cpp
+index 5857022..e2140ac 100644
+--- a/au3/src/effects/lv2/LV2Editor.cpp
++++ b/au3/src/effects/lv2/LV2Editor.cpp
+@@ -21,6 +21,7 @@
+ #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+ #endif
+ 
++#include <algorithm>
+ #include <vector>
+ #include "LV2Editor.h"
+ #include "effects/StatelessPerTrackEffect.h"
+diff --git a/au3/src/effects/lv2/LV2EffectMeter.cpp b/au3/src/effects/lv2/LV2EffectMeter.cpp
+index 571243d..e842c01 100644
+--- a/au3/src/effects/lv2/LV2EffectMeter.cpp
++++ b/au3/src/effects/lv2/LV2EffectMeter.cpp
+@@ -21,6 +21,7 @@
+ #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+ #endif
+ 
++#include <algorithm>
+ #include "LV2EffectMeter.h"
+ #include <wx/dcbuffer.h>
+ 
+diff --git a/au3/src/export/ExportAudioDialog.cpp b/au3/src/export/ExportAudioDialog.cpp
+index a67b7b4..8679015 100644
+--- a/au3/src/export/ExportAudioDialog.cpp
++++ b/au3/src/export/ExportAudioDialog.cpp
+@@ -10,6 +10,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ExportAudioDialog.h"
+ 
+diff --git a/au3/src/export/ExportFilePanel.cpp b/au3/src/export/ExportFilePanel.cpp
+index 1a9c9c0..22adc3b 100644
+--- a/au3/src/export/ExportFilePanel.cpp
++++ b/au3/src/export/ExportFilePanel.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "ExportFilePanel.h"
+ 
+ #include <numeric>
+diff --git a/au3/src/import/ImportRaw.cpp b/au3/src/import/ImportRaw.cpp
+index ff63876..413877e 100644
+--- a/au3/src/import/ImportRaw.cpp
++++ b/au3/src/import/ImportRaw.cpp
+@@ -20,6 +20,7 @@ and sample size to help you importing data of an unknown format.
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "ImportRaw.h"
+ 
+ #include "ImportPlugin.h"
+diff --git a/au3/src/import/RawAudioGuess.cpp b/au3/src/import/RawAudioGuess.cpp
+index d2481f9..29701c5 100644
+--- a/au3/src/import/RawAudioGuess.cpp
++++ b/au3/src/import/RawAudioGuess.cpp
+@@ -13,6 +13,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "RawAudioGuess.h"
+ 
+ #include "AudacityException.h"
+diff --git a/au3/src/menus/ClipMenus.cpp b/au3/src/menus/ClipMenus.cpp
+index 7e0b048..b9943ec 100644
+--- a/au3/src/menus/ClipMenus.cpp
++++ b/au3/src/menus/ClipMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "../CommonCommandFlags.h"
+ #include "ProjectHistory.h"
+diff --git a/au3/src/menus/EditMenus.cpp b/au3/src/menus/EditMenus.cpp
+index 1536c1d..5b441e8 100644
+--- a/au3/src/menus/EditMenus.cpp
++++ b/au3/src/menus/EditMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "../AdornedRulerPanel.h"
+ #include "../Clipboard.h"
+diff --git a/au3/src/menus/LabelMenus.cpp b/au3/src/menus/LabelMenus.cpp
+index 9328db0..ad55612 100644
+--- a/au3/src/menus/LabelMenus.cpp
++++ b/au3/src/menus/LabelMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "AudioIO.h"
+ #include "BasicUI.h"
+ #include "../Clipboard.h"
+diff --git a/au3/src/menus/MenuHelper.cpp b/au3/src/menus/MenuHelper.cpp
+index 499d101..bf1ecc2 100644
+--- a/au3/src/menus/MenuHelper.cpp
++++ b/au3/src/menus/MenuHelper.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "MenuHelper.h"
+ #include "PluginManager.h"
+diff --git a/au3/src/menus/NavigationMenus.cpp b/au3/src/menus/NavigationMenus.cpp
+index 70cb89d..d176557 100644
+--- a/au3/src/menus/NavigationMenus.cpp
++++ b/au3/src/menus/NavigationMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "../CommonCommandFlags.h"
+ #include "Prefs.h"
+diff --git a/au3/src/menus/SelectMenus.cpp b/au3/src/menus/SelectMenus.cpp
+index f4cd715..1b71ca3 100644
+--- a/au3/src/menus/SelectMenus.cpp
++++ b/au3/src/menus/SelectMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "../AdornedRulerPanel.h"
+ #include "AudioIO.h"
+ #include "BasicUI.h"
+diff --git a/au3/src/menus/TrackMenus.cpp b/au3/src/menus/TrackMenus.cpp
+index 7ba0062..a534551 100644
+--- a/au3/src/menus/TrackMenus.cpp
++++ b/au3/src/menus/TrackMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "../CommonCommandFlags.h"
+ #include "LabelTrack.h"
+diff --git a/au3/src/menus/TransportMenus.cpp b/au3/src/menus/TransportMenus.cpp
+index 60abc59..cb3acf1 100644
+--- a/au3/src/menus/TransportMenus.cpp
++++ b/au3/src/menus/TransportMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "AudioIO.h"
+ #include "../CommonCommandFlags.h"
+ #include "DeviceManager.h"
+diff --git a/au3/src/menus/ViewMenus.cpp b/au3/src/menus/ViewMenus.cpp
+index 2be2c06..78611f9 100644
+--- a/au3/src/menus/ViewMenus.cpp
++++ b/au3/src/menus/ViewMenus.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "AudioIO.h"
+ #include "../CommonCommandFlags.h"
+ #include "../MenuCreator.h"
+diff --git a/au3/src/prefs/DevicePrefs.cpp b/au3/src/prefs/DevicePrefs.cpp
+index f7d1fa6..ac8904b 100644
+--- a/au3/src/prefs/DevicePrefs.cpp
++++ b/au3/src/prefs/DevicePrefs.cpp
+@@ -21,6 +21,7 @@ other settings.
+   Also lets user decide how many channels to record.
+ 
+ *//********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "DevicePrefs.h"
+ #include "AudioIOBase.h"
+diff --git a/au3/src/prefs/EffectsPrefs.cpp b/au3/src/prefs/EffectsPrefs.cpp
+index a33dbc2..40c241d 100644
+--- a/au3/src/prefs/EffectsPrefs.cpp
++++ b/au3/src/prefs/EffectsPrefs.cpp
+@@ -17,6 +17,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "EffectsPrefs.h"
+ 
+diff --git a/au3/src/prefs/KeyConfigPrefs.cpp b/au3/src/prefs/KeyConfigPrefs.cpp
+index 5bc6bb6..02298d8 100644
+--- a/au3/src/prefs/KeyConfigPrefs.cpp
++++ b/au3/src/prefs/KeyConfigPrefs.cpp
+@@ -18,6 +18,7 @@ It would be nice to create a NEW 'Bindings' class which both
+ KeyConfigPrefs and MousePrefs use.
+ 
+ *//*********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "KeyConfigPrefs.h"
+ 
+diff --git a/au3/src/prefs/TracksPrefs.cpp b/au3/src/prefs/TracksPrefs.cpp
+index cb8b285..ee6a66c 100644
+--- a/au3/src/prefs/TracksPrefs.cpp
++++ b/au3/src/prefs/TracksPrefs.cpp
+@@ -17,6 +17,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "TracksPrefs.h"
+ #include "MemoryX.h"
+diff --git a/au3/src/toolbars/ToolDock.h b/au3/src/toolbars/ToolDock.h
+index 6f1f26e..1399935 100644
+--- a/au3/src/toolbars/ToolDock.h
++++ b/au3/src/toolbars/ToolDock.h
+@@ -13,6 +13,7 @@
+ #ifndef __AUDACITY_TOOLDOCK__
+ #define __AUDACITY_TOOLDOCK__
+ 
++#include <algorithm>
+ #include <map>
+ #include <vector>
+ #include <wx/defs.h>
+diff --git a/au3/src/toolbars/ToolManager.h b/au3/src/toolbars/ToolManager.h
+index c573e4b..f2509c4 100644
+--- a/au3/src/toolbars/ToolManager.h
++++ b/au3/src/toolbars/ToolManager.h
+@@ -13,6 +13,7 @@
+ #ifndef __AUDACITY_TOOLMANAGER__
+ #define __AUDACITY_TOOLMANAGER__
+ 
++#include <algorithm>
+ #include <vector>
+ #include <functional>
+ 
+diff --git a/au3/src/tracks/labeltrack/ui/LabelTrackShifter.cpp b/au3/src/tracks/labeltrack/ui/LabelTrackShifter.cpp
+index c9c5e2e..cd085b9 100644
+--- a/au3/src/tracks/labeltrack/ui/LabelTrackShifter.cpp
++++ b/au3/src/tracks/labeltrack/ui/LabelTrackShifter.cpp
+@@ -3,6 +3,7 @@
+  @brief headerless file injects method definitions for time shifting of LabelTrack
+  */
+ 
++#include <algorithm>
+ #include "LabelTrackView.h"
+ #include "../../ui/TimeShiftHandle.h"
+ #include "LabelTrack.h"
+diff --git a/au3/src/tracks/labeltrack/ui/LabelTrackView.cpp b/au3/src/tracks/labeltrack/ui/LabelTrackView.cpp
+index b4ef64b..60cce59 100644
+--- a/au3/src/tracks/labeltrack/ui/LabelTrackView.cpp
++++ b/au3/src/tracks/labeltrack/ui/LabelTrackView.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "LabelTrackView.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp b/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp
+index f70f53d..98b5904 100644
+--- a/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp
++++ b/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "NoteTrackDisplayData.h"
+ #include "NoteTrack.h"
+ #include "WrapAllegro.h"
+diff --git a/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp b/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp
+index 65cb469..959c762 100644
+--- a/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp
++++ b/au3/src/tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp
+@@ -9,6 +9,7 @@ Paul Licameli split from TrackPanel.cpp
+ **********************************************************************/
+ 
+ #ifdef USE_MIDI
++#include <algorithm>
+ #include <vector>
+ #include "NoteTrackVRulerControls.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/ClipPitchAndSpeedButtonHandle.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/ClipPitchAndSpeedButtonHandle.cpp
+index 79b0a82..058f872 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/ClipPitchAndSpeedButtonHandle.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/ClipPitchAndSpeedButtonHandle.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "ClipPitchAndSpeedButtonHandle.h"
+ #include "AllThemeResources.h"
+ #include "BasicUI.h"
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/LowlitClipButton.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/LowlitClipButton.cpp
+index 0b3b462..e6541b2 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/LowlitClipButton.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/LowlitClipButton.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "LowlitClipButton.h"
+ #include "ClipParameters.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVRulerControls.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVRulerControls.cpp
+index b3181a9..cb4512e 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVRulerControls.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVRulerControls.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from WaveChannelVRulerControls.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "SpectrumVRulerControls.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVZoomHandle.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVZoomHandle.cpp
+index 304cd58..2232456 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVZoomHandle.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumVZoomHandle.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from WaveChannelVZoomHandle.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "SpectrumVZoomHandle.h"
+ 
+ #include "WaveChannelVZoomHandle.h"
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.cpp
+index e8cbfa3..5c838e3 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from WaveChannelView.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "SpectrumView.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.h b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.h
+index 635386b..23aacd4 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.h
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/SpectrumView.h
+@@ -11,6 +11,7 @@ Paul Licameli split from WaveChannelView.h
+ #ifndef __AUDACITY_SPECTRUM_VIEW__
+ #define __AUDACITY_SPECTRUM_VIEW__
+ 
++#include <algorithm>
+ #include <vector>
+ #include <functional>
+ #include <map>
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveChannelView.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveChannelView.cpp
+index 6c69549..f6ad573 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveChannelView.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveChannelView.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "WaveChannelView.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveClipAdjustBorderHandle.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveClipAdjustBorderHandle.cpp
+index 667bfa3..cfe314a 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveClipAdjustBorderHandle.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveClipAdjustBorderHandle.cpp
+@@ -8,6 +8,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "WaveClipAdjustBorderHandle.h"
+ #include "ProjectAudioIO.h"
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackAffordanceControls.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackAffordanceControls.cpp
+index 36754ee..ba6f1f7 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackAffordanceControls.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackAffordanceControls.cpp
+@@ -8,6 +8,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "WaveTrackAffordanceControls.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackControls.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackControls.cpp
+index 3b621de..fad5356 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackControls.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackControls.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "WaveTrackControls.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackShifter.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackShifter.cpp
+index 71eac76..60702a4 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackShifter.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveTrackShifter.cpp
+@@ -3,6 +3,7 @@
+  @brief headerless file injects method definitions for time shifting of WaveTrack
+  */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "../../../ui/TimeShiftHandle.h"
+ #include "ViewInfo.h"
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVRulerControls.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVRulerControls.cpp
+index 4db9596..91d1b79 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVRulerControls.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVRulerControls.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from WaveChannelVRulerControls.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "WaveformVRulerControls.h"
+ 
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVZoomHandle.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVZoomHandle.cpp
+index 8a21e93..ded5a18 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVZoomHandle.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveformVZoomHandle.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from WaveChannelVZoomHandle.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "WaveformVZoomHandle.h"
+ 
+ #include "WaveChannelVZoomHandle.h"
+diff --git a/au3/src/tracks/playabletrack/wavetrack/ui/WaveformView.cpp b/au3/src/tracks/playabletrack/wavetrack/ui/WaveformView.cpp
+index 8b16aac..1d06a3a 100644
+--- a/au3/src/tracks/playabletrack/wavetrack/ui/WaveformView.cpp
++++ b/au3/src/tracks/playabletrack/wavetrack/ui/WaveformView.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from WaveChannelView.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "WaveformView.h"
+ 
+diff --git a/au3/src/tracks/timetrack/ui/TimeTrackVRulerControls.cpp b/au3/src/tracks/timetrack/ui/TimeTrackVRulerControls.cpp
+index 05544e5..87189c8 100644
+--- a/au3/src/tracks/timetrack/ui/TimeTrackVRulerControls.cpp
++++ b/au3/src/tracks/timetrack/ui/TimeTrackVRulerControls.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "TimeTrackVRulerControls.h"
+ #include "TimeTrackVZoomHandle.h"
+diff --git a/au3/src/tracks/timetrack/ui/TimeTrackView.cpp b/au3/src/tracks/timetrack/ui/TimeTrackView.cpp
+index 7fabd18..b9b31d3 100644
+--- a/au3/src/tracks/timetrack/ui/TimeTrackView.cpp
++++ b/au3/src/tracks/timetrack/ui/TimeTrackView.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "TimeTrackView.h"
+ #include "TimeTrack.h"
+diff --git a/au3/src/tracks/ui/BrushHandle.cpp b/au3/src/tracks/ui/BrushHandle.cpp
+index 27737d1..341837e 100644
+--- a/au3/src/tracks/ui/BrushHandle.cpp
++++ b/au3/src/tracks/ui/BrushHandle.cpp
+@@ -8,6 +8,7 @@ Edward Hui
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "BrushHandle.h"
+ #include "Scrubbing.h"
+diff --git a/au3/src/tracks/ui/ChannelVRulerControls.cpp b/au3/src/tracks/ui/ChannelVRulerControls.cpp
+index d1ec8e1..cf7e404 100644
+--- a/au3/src/tracks/ui/ChannelVRulerControls.cpp
++++ b/au3/src/tracks/ui/ChannelVRulerControls.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "ChannelVRulerControls.h"
+ 
+diff --git a/au3/src/tracks/ui/ChannelView.cpp b/au3/src/tracks/ui/ChannelView.cpp
+index 535851e..86d71f3 100644
+--- a/au3/src/tracks/ui/ChannelView.cpp
++++ b/au3/src/tracks/ui/ChannelView.cpp
+@@ -7,6 +7,7 @@ ChannelView.cpp
+ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "ChannelView.h"
+ #include "ChannelAttachments.h"
+ #include "ChannelVRulerControls.h"
+diff --git a/au3/src/tracks/ui/CommonTrackInfo.cpp b/au3/src/tracks/ui/CommonTrackInfo.cpp
+index 8db57f6..6c96e57 100644
+--- a/au3/src/tracks/ui/CommonTrackInfo.cpp
++++ b/au3/src/tracks/ui/CommonTrackInfo.cpp
+@@ -24,6 +24,7 @@ Paul Licameli split from TrackInfo.cpp
+   of this class for each track displayed.
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "CommonTrackInfo.h"
+ 
+diff --git a/au3/src/tracks/ui/EnvelopeHandle.cpp b/au3/src/tracks/ui/EnvelopeHandle.cpp
+index 8916a0d..c9efddb 100644
+--- a/au3/src/tracks/ui/EnvelopeHandle.cpp
++++ b/au3/src/tracks/ui/EnvelopeHandle.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "EnvelopeHandle.h"
+ 
+ #include "ChannelView.h"
+diff --git a/au3/src/tracks/ui/ScrubUI.cpp b/au3/src/tracks/ui/ScrubUI.cpp
+index 9a85e5b..dc8ded8 100644
+--- a/au3/src/tracks/ui/ScrubUI.cpp
++++ b/au3/src/tracks/ui/ScrubUI.cpp
+@@ -8,6 +8,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include "ScrubUI.h"
+ 
+ #include "Scrubbing.h"
+diff --git a/au3/src/tracks/ui/SelectHandle.cpp b/au3/src/tracks/ui/SelectHandle.cpp
+index 58454ba..0459d80 100644
+--- a/au3/src/tracks/ui/SelectHandle.cpp
++++ b/au3/src/tracks/ui/SelectHandle.cpp
+@@ -8,6 +8,7 @@ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "SelectHandle.h"
+ 
+diff --git a/au3/src/tracks/ui/TextEditHelper.cpp b/au3/src/tracks/ui/TextEditHelper.cpp
+index cc99163..8342771 100644
+--- a/au3/src/tracks/ui/TextEditHelper.cpp
++++ b/au3/src/tracks/ui/TextEditHelper.cpp
+@@ -11,6 +11,7 @@
+ 
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include "TextEditHelper.h"
+ 
+ #include <wx/app.h>
+diff --git a/au3/src/tracks/ui/TimeShiftHandle.cpp b/au3/src/tracks/ui/TimeShiftHandle.cpp
+index e47001d..8cbcc2d 100644
+--- a/au3/src/tracks/ui/TimeShiftHandle.cpp
++++ b/au3/src/tracks/ui/TimeShiftHandle.cpp
+@@ -7,6 +7,7 @@ TimeShiftHandle.cpp
+ Paul Licameli split from TrackPanel.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "TimeShiftHandle.h"
+ 
+ #include "ChannelView.h"
+diff --git a/au3/src/tracks/ui/TimeShiftHandle.h b/au3/src/tracks/ui/TimeShiftHandle.h
+index 8bf6bf4..235634a 100644
+--- a/au3/src/tracks/ui/TimeShiftHandle.h
++++ b/au3/src/tracks/ui/TimeShiftHandle.h
+@@ -11,6 +11,7 @@ Paul Licameli
+ #ifndef __AUDACITY_TIMESHIFT_HANDLE__
+ #define __AUDACITY_TIMESHIFT_HANDLE__
+ 
++#include <algorithm>
+ #include <functional>
+ #include <unordered_map>
+ #include <vector>
+diff --git a/au3/src/update/UpdatePopupDialog.cpp b/au3/src/update/UpdatePopupDialog.cpp
+index 9f7d310..5b373b3 100644
+--- a/au3/src/update/UpdatePopupDialog.cpp
++++ b/au3/src/update/UpdatePopupDialog.cpp
+@@ -7,6 +7,7 @@
+  Anton Gerasimov
+  **********************************************************************/
+ 
++#include <algorithm>
+ #include "UpdatePopupDialog.h"
+ #include "UpdateManager.h"
+ 
+diff --git a/au3/src/widgets/AButton.cpp b/au3/src/widgets/AButton.cpp
+index 5fee113..112ad52 100644
+--- a/au3/src/widgets/AButton.cpp
++++ b/au3/src/widgets/AButton.cpp
+@@ -21,6 +21,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "AButton.h"
+ 
+ #include "AColor.h"
+diff --git a/au3/src/widgets/ASlider.cpp b/au3/src/widgets/ASlider.cpp
+index b2fecc8..236f7ad 100644
+--- a/au3/src/widgets/ASlider.cpp
++++ b/au3/src/widgets/ASlider.cpp
+@@ -28,6 +28,7 @@ or ASlider.
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "ASlider.h"
+ 
+ #include <math.h>
+diff --git a/au3/src/widgets/BackedPanel.cpp b/au3/src/widgets/BackedPanel.cpp
+index 729eb43..76eadbe 100644
+--- a/au3/src/widgets/BackedPanel.cpp
++++ b/au3/src/widgets/BackedPanel.cpp
+@@ -6,6 +6,7 @@
+ //
+ //
+ 
++#include <algorithm>
+ #include "BackedPanel.h"
+ 
+ BackedPanel::BackedPanel(wxWindow* parent, wxWindowID id,
+diff --git a/au3/src/widgets/BasicMenu.cpp b/au3/src/widgets/BasicMenu.cpp
+index 3356157..3e8c2f9 100644
+--- a/au3/src/widgets/BasicMenu.cpp
++++ b/au3/src/widgets/BasicMenu.cpp
+@@ -8,6 +8,7 @@ Paul Licameli
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "BasicMenu.h"
+ #include "Journal.h"
+diff --git a/au3/src/widgets/CustomUpdaterValue.cpp b/au3/src/widgets/CustomUpdaterValue.cpp
+index 16bdacf..ec8b10f 100644
+--- a/au3/src/widgets/CustomUpdaterValue.cpp
++++ b/au3/src/widgets/CustomUpdaterValue.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "CustomUpdaterValue.h"
+ 
+ const CustomUpdaterValue& CustomUpdaterValue::Instance()
+diff --git a/au3/src/widgets/FileHistory.cpp b/au3/src/widgets/FileHistory.cpp
+index 987c50a..698db53 100644
+--- a/au3/src/widgets/FileHistory.cpp
++++ b/au3/src/widgets/FileHistory.cpp
+@@ -13,6 +13,7 @@
+ 
+ *//*******************************************************************/
+ 
++#include <algorithm>
+ #include "FileHistory.h"
+ 
+ #include <wx/defs.h>
+diff --git a/au3/src/widgets/KeyView.cpp b/au3/src/widgets/KeyView.cpp
+index c343758..8b3ce92 100644
+--- a/au3/src/widgets/KeyView.cpp
++++ b/au3/src/widgets/KeyView.cpp
+@@ -11,6 +11,7 @@
+ 
+ *//*********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "KeyView.h"
+ 
+diff --git a/au3/src/widgets/LinearUpdater.cpp b/au3/src/widgets/LinearUpdater.cpp
+index bbd5203..d6d83ed 100644
+--- a/au3/src/widgets/LinearUpdater.cpp
++++ b/au3/src/widgets/LinearUpdater.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "LinearUpdater.h"
+ #include "BeatsFormat.h"
+ 
+diff --git a/au3/src/widgets/LogarithmicUpdater.cpp b/au3/src/widgets/LogarithmicUpdater.cpp
+index 37143c2..17b68d3 100644
+--- a/au3/src/widgets/LogarithmicUpdater.cpp
++++ b/au3/src/widgets/LogarithmicUpdater.cpp
+@@ -9,6 +9,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include "LogarithmicUpdater.h"
+ #include "IntFormat.h"
+ 
+diff --git a/au3/src/widgets/Ruler.cpp b/au3/src/widgets/Ruler.cpp
+index 329b0d9..e0db29c 100644
+--- a/au3/src/widgets/Ruler.cpp
++++ b/au3/src/widgets/Ruler.cpp
+@@ -39,6 +39,7 @@
+ 
+ *//******************************************************************/
+ 
++#include <algorithm>
+ #include "Ruler.h"
+ 
+ #include <wx/dcclient.h>
+diff --git a/au3/tests/WavFileIO.cpp b/au3/tests/WavFileIO.cpp
+index 9740cdc..5b0f017 100644
+--- a/au3/tests/WavFileIO.cpp
++++ b/au3/tests/WavFileIO.cpp
+@@ -8,6 +8,7 @@
+   Matthieu Hodgkinson
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "WavFileIO.h"
+ #include "AudioFileInfo.h"
+diff --git a/src/appshell/internal/sessionsmanager.cpp b/src/appshell/internal/sessionsmanager.cpp
+index fb984f6..da23459 100644
+--- a/src/appshell/internal/sessionsmanager.cpp
++++ b/src/appshell/internal/sessionsmanager.cpp
+@@ -20,6 +20,7 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
+ 
++#include <algorithm>
+ #include "sessionsmanager.h"
+ 
+ #include "appshell/appshelltypes.h"
+diff --git a/src/appshell/qml/Audacity/AppShell/appmenumodel.cpp b/src/appshell/qml/Audacity/AppShell/appmenumodel.cpp
+index ff9c4f1..9e173e9 100644
+--- a/src/appshell/qml/Audacity/AppShell/appmenumodel.cpp
++++ b/src/appshell/qml/Audacity/AppShell/appmenumodel.cpp
+@@ -19,6 +19,7 @@
+  * You should have received a copy of the GNU General Public License
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
++#include <algorithm>
+ #include "appmenumodel.h"
+ 
+ #include "shared/types/workspacetitles.h"
+diff --git a/src/appshell/qml/Audacity/AppShell/projectpagemodel.cpp b/src/appshell/qml/Audacity/AppShell/projectpagemodel.cpp
+index c6e73b4..100c570 100644
+--- a/src/appshell/qml/Audacity/AppShell/projectpagemodel.cpp
++++ b/src/appshell/qml/Audacity/AppShell/projectpagemodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "projectpagemodel.h"
+ 
+ #include "framework/global/log.h"
+diff --git a/src/au3audio/internal/defaultplaybackpolicy.cpp b/src/au3audio/internal/defaultplaybackpolicy.cpp
+index f0c2915..e083180 100644
+--- a/src/au3audio/internal/defaultplaybackpolicy.cpp
++++ b/src/au3audio/internal/defaultplaybackpolicy.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "defaultplaybackpolicy.h"
+ 
+ #include "framework/global/log.h"
+diff --git a/src/automation/view/clipgainmodel.cpp b/src/automation/view/clipgainmodel.cpp
+index bff89b3..9e43989 100644
+--- a/src/automation/view/clipgainmodel.cpp
++++ b/src/automation/view/clipgainmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "clipgainmodel.h"
+ 
+ #include "log.h"
+diff --git a/src/effects/audio_unit/view/audiounitview.cpp b/src/effects/audio_unit/view/audiounitview.cpp
+index 8d5b5e8..9283711 100644
+--- a/src/effects/audio_unit/view/audiounitview.cpp
++++ b/src/effects/audio_unit/view/audiounitview.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "audiounitview.h"
+ 
+ #include <QQuickWindow>
+diff --git a/src/effects/builtin_collection/amplify/amplifyeffect.cpp b/src/effects/builtin_collection/amplify/amplifyeffect.cpp
+index ab5a4c4..3433a06 100644
+--- a/src/effects/builtin_collection/amplify/amplifyeffect.cpp
++++ b/src/effects/builtin_collection/amplify/amplifyeffect.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "amplifyeffect.h"
+ 
+ #include "framework/global/realfn.h"
+diff --git a/src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp b/src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp
+index 665fea0..7c3d7a1 100644
+--- a/src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp
++++ b/src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "changepitchviewmodel.h"
+ #include "changepitcheffect.h"
+ 
+diff --git a/src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp b/src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp
+index 730ae49..2869312 100644
+--- a/src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp
++++ b/src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp
+@@ -27,6 +27,7 @@
+   and/or distribute it under the same terms as Audacity itself.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "clickremovaleffect.h"
+ 
+ #include <cmath>
+diff --git a/src/effects/builtin_collection/common/valuewarper/warpingtransformer.cpp b/src/effects/builtin_collection/common/valuewarper/warpingtransformer.cpp
+index 5dd4c09..241dab3 100644
+--- a/src/effects/builtin_collection/common/valuewarper/warpingtransformer.cpp
++++ b/src/effects/builtin_collection/common/valuewarper/warpingtransformer.cpp
+@@ -2,6 +2,7 @@
+  * Audacity: A Digital Audio Editor
+  */
+ 
++#include <algorithm>
+ #include "warpingtransformer.h"
+ 
+ #include "global/types/number.h"
+diff --git a/src/effects/builtin_collection/dtmfgen/dtmfgenerator.cpp b/src/effects/builtin_collection/dtmfgen/dtmfgenerator.cpp
+index 4e227f3..85588f5 100644
+--- a/src/effects/builtin_collection/dtmfgen/dtmfgenerator.cpp
++++ b/src/effects/builtin_collection/dtmfgen/dtmfgenerator.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "dtmfgenerator.h"
+ 
+ #include <cmath>
+diff --git a/src/effects/builtin_collection/dynamics/compressor/compressoreffect.cpp b/src/effects/builtin_collection/dynamics/compressor/compressoreffect.cpp
+index 62a6de4..25f45ed 100644
+--- a/src/effects/builtin_collection/dynamics/compressor/compressoreffect.cpp
++++ b/src/effects/builtin_collection/dynamics/compressor/compressoreffect.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "compressoreffect.h"
+ 
+ #include "framework/global/types/number.h"
+diff --git a/src/effects/builtin_collection/dynamics/limiter/limitereffect.cpp b/src/effects/builtin_collection/dynamics/limiter/limitereffect.cpp
+index ea44090..4359dc9 100644
+--- a/src/effects/builtin_collection/dynamics/limiter/limitereffect.cpp
++++ b/src/effects/builtin_collection/dynamics/limiter/limitereffect.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "limitereffect.h"
+ 
+ #include "au3-command-parameters/ShuttleAutomation.h"
+diff --git a/src/effects/builtin_collection/dynamics/timeline/meters/compressiondbmetermodel.cpp b/src/effects/builtin_collection/dynamics/timeline/meters/compressiondbmetermodel.cpp
+index ddfd9c6..95d8200 100644
+--- a/src/effects/builtin_collection/dynamics/timeline/meters/compressiondbmetermodel.cpp
++++ b/src/effects/builtin_collection/dynamics/timeline/meters/compressiondbmetermodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "compressiondbmetermodel.h"
+ 
+ #include "global/log.h"
+diff --git a/src/effects/builtin_collection/dynamics/timeline/meters/outputdbmetermodel.cpp b/src/effects/builtin_collection/dynamics/timeline/meters/outputdbmetermodel.cpp
+index f0374e6..c8863f5 100644
+--- a/src/effects/builtin_collection/dynamics/timeline/meters/outputdbmetermodel.cpp
++++ b/src/effects/builtin_collection/dynamics/timeline/meters/outputdbmetermodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "outputdbmetermodel.h"
+ 
+ #include "global/log.h"
+diff --git a/src/effects/builtin_collection/dynamics/timeline/painters/areasequencepainter.cpp b/src/effects/builtin_collection/dynamics/timeline/painters/areasequencepainter.cpp
+index e759364..223c4f6 100644
+--- a/src/effects/builtin_collection/dynamics/timeline/painters/areasequencepainter.cpp
++++ b/src/effects/builtin_collection/dynamics/timeline/painters/areasequencepainter.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "areasequencepainter.h"
+ 
+diff --git a/src/effects/builtin_collection/dynamics/timeline/painters/linesequencepainter.cpp b/src/effects/builtin_collection/dynamics/timeline/painters/linesequencepainter.cpp
+index 9df7533..61685df 100644
+--- a/src/effects/builtin_collection/dynamics/timeline/painters/linesequencepainter.cpp
++++ b/src/effects/builtin_collection/dynamics/timeline/painters/linesequencepainter.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "linesequencepainter.h"
+ 
+diff --git a/src/effects/builtin_collection/graphiceq/equalizationbandsliders.cpp b/src/effects/builtin_collection/graphiceq/equalizationbandsliders.cpp
+index 5fbf7e2..feb0ae5 100644
+--- a/src/effects/builtin_collection/graphiceq/equalizationbandsliders.cpp
++++ b/src/effects/builtin_collection/graphiceq/equalizationbandsliders.cpp
+@@ -15,6 +15,7 @@
+    Paul Licameli split from Equalization.cpp
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "equalizationbandsliders.h"
+ #include "au3-math/SampleFormat.h"
+ #include "../equalization_common/equalizationenvelopeutils.h"
+diff --git a/src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp b/src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp
+index b82822b..04edc66 100644
+--- a/src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp
++++ b/src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp
+@@ -15,6 +15,7 @@
+ \brief An Effect to bring the loudness level up to a chosen level.
+ 
+ *//*******************************************************************/
++#include <algorithm>
+ #include "normalizeloudnesseffect.h"
+ 
+ #include <cmath>
+diff --git a/src/effects/builtin_collection/normalize/normalizeeffect.cpp b/src/effects/builtin_collection/normalize/normalizeeffect.cpp
+index 167b1b3..9cb0d3a 100644
+--- a/src/effects/builtin_collection/normalize/normalizeeffect.cpp
++++ b/src/effects/builtin_collection/normalize/normalizeeffect.cpp
+@@ -8,6 +8,7 @@
+   Vaughan Johnson (Preview)
+ 
+ ***********************************************************************/
++#include <algorithm>
+ #include <vector>
+ #include "normalizeeffect.h"
+ 
+diff --git a/src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp b/src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp
+index cb1dd92..e965e19 100644
+--- a/src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp
++++ b/src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "paulstretchviewmodel.h"
+ 
+ #include "paulstretcheffect.h"
+diff --git a/src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp b/src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp
+index 1c7dafc..bd38592 100644
+--- a/src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp
++++ b/src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp
+@@ -8,6 +8,7 @@
+   Original authors: Dominic Mazzoni, Vaughan Johnson
+ 
+ ***********************************************************************/
++#include <algorithm>
+ #include "removedcoffseteffect.h"
+ 
+ #include <cmath>
+diff --git a/src/effects/builtin_collection/repair/repaireffect.cpp b/src/effects/builtin_collection/repair/repaireffect.cpp
+index 83e5df1..cc0eab0 100644
+--- a/src/effects/builtin_collection/repair/repaireffect.cpp
++++ b/src/effects/builtin_collection/repair/repaireffect.cpp
+@@ -7,6 +7,7 @@
+   Dominic Mazzoni
+ 
+ **********************************************************************/
++#include <algorithm>
+ #include "repaireffect.h"
+ 
+ #include <cmath>
+diff --git a/src/effects/builtin_collection/reverb/reverbeffect.cpp b/src/effects/builtin_collection/reverb/reverbeffect.cpp
+index 4ca12c4..25a15da 100644
+--- a/src/effects/builtin_collection/reverb/reverbeffect.cpp
++++ b/src/effects/builtin_collection/reverb/reverbeffect.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "reverbeffect.h"
+ 
+ #include "framework/global/types/number.h"
+diff --git a/src/effects/effects_base/internal/au3/au3audiopluginmetareader.cpp b/src/effects/effects_base/internal/au3/au3audiopluginmetareader.cpp
+index cf1ffcb..c57f9b7 100644
+--- a/src/effects/effects_base/internal/au3/au3audiopluginmetareader.cpp
++++ b/src/effects/effects_base/internal/au3/au3audiopluginmetareader.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "au3audiopluginmetareader.h"
+ #include "effecterrors.h"
+diff --git a/src/effects/effects_base/internal/au3effectloader.cpp b/src/effects/effects_base/internal/au3effectloader.cpp
+index bba063f..411a61a 100644
+--- a/src/effects/effects_base/internal/au3effectloader.cpp
++++ b/src/effects/effects_base/internal/au3effectloader.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "au3effectloader.h"
+ #include "au3-module-manager/PluginDescriptor.h"
+ #include "effectsutils.h"
+diff --git a/src/effects/effects_base/internal/effectexecutionscenario.cpp b/src/effects/effects_base/internal/effectexecutionscenario.cpp
+index 73a6ca0..2c1c4f2 100644
+--- a/src/effects/effects_base/internal/effectexecutionscenario.cpp
++++ b/src/effects/effects_base/internal/effectexecutionscenario.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "effectexecutionscenario.h"
+ 
+diff --git a/src/effects/effects_base/internal/effectsactionscontroller.cpp b/src/effects/effects_base/internal/effectsactionscontroller.cpp
+index b019560..66dcac8 100644
+--- a/src/effects/effects_base/internal/effectsactionscontroller.cpp
++++ b/src/effects/effects_base/internal/effectsactionscontroller.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "effectsactionscontroller.h"
+ #include "effects/effects_base/effectstypes.h"
+ #include "effects/effects_base/internal/effectsutils.h"
+diff --git a/src/effects/effects_base/internal/effectsprovider.cpp b/src/effects/effects_base/internal/effectsprovider.cpp
+index 1caac24..80e9ce0 100644
+--- a/src/effects/effects_base/internal/effectsprovider.cpp
++++ b/src/effects/effects_base/internal/effectsprovider.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "effectsprovider.h"
+ #include "effectsutils.h"
+ 
+diff --git a/src/effects/effects_base/internal/effectsuiactions.cpp b/src/effects/effects_base/internal/effectsuiactions.cpp
+index ad6863b..39aece1 100644
+--- a/src/effects/effects_base/internal/effectsuiactions.cpp
++++ b/src/effects/effects_base/internal/effectsuiactions.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "effectsuiactions.h"
+ 
+diff --git a/src/effects/effects_base/view/effectpresetsbarmodel.cpp b/src/effects/effects_base/view/effectpresetsbarmodel.cpp
+index 1f2553d..2c2ec63 100644
+--- a/src/effects/effects_base/view/effectpresetsbarmodel.cpp
++++ b/src/effects/effects_base/view/effectpresetsbarmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "effectpresetsbarmodel.h"
+ 
+ #include "effects/effects_base/effectstypes.h"
+diff --git a/src/effects/effects_base/view/effectsavecontextmenu.cpp b/src/effects/effects_base/view/effectsavecontextmenu.cpp
+index e4161b2..cac6f6f 100644
+--- a/src/effects/effects_base/view/effectsavecontextmenu.cpp
++++ b/src/effects/effects_base/view/effectsavecontextmenu.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "effectsavecontextmenu.h"
+ 
+ // needed for PresetIdList (TODO: remove wxWidgets types from interfaces)
+diff --git a/src/effects/effects_base/view/pluginmanagersortfilterproxy.cpp b/src/effects/effects_base/view/pluginmanagersortfilterproxy.cpp
+index d192463..2e216c8 100644
+--- a/src/effects/effects_base/view/pluginmanagersortfilterproxy.cpp
++++ b/src/effects/effects_base/view/pluginmanagersortfilterproxy.cpp
+@@ -2,6 +2,7 @@
+  * Audacity: A Digital Audio Editor
+  */
+ 
++#include <algorithm>
+  #include "pluginmanagersortfilterproxy.h"
+  #include "pluginmanagertableviewmodel.h"
+ 
+diff --git a/src/effects/effects_base/view/pluginmanagertableviewmodel.cpp b/src/effects/effects_base/view/pluginmanagertableviewmodel.cpp
+index a09bbc4..069ac59 100644
+--- a/src/effects/effects_base/view/pluginmanagertableviewmodel.cpp
++++ b/src/effects/effects_base/view/pluginmanagertableviewmodel.cpp
+@@ -2,6 +2,7 @@
+  * Audacity: A Digital Audio Editor
+  */
+ 
++#include <algorithm>
+ #include <vector>
+  #include "pluginmanagertableviewmodel.h"
+ 
+diff --git a/src/effects/lv2/internal/lv2parameterextractorservice.cpp b/src/effects/lv2/internal/lv2parameterextractorservice.cpp
+index fefce95..173022c 100644
+--- a/src/effects/lv2/internal/lv2parameterextractorservice.cpp
++++ b/src/effects/lv2/internal/lv2parameterextractorservice.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "lv2parameterextractorservice.h"
+ 
+ #include "framework/global/log.h"
+diff --git a/src/effects/nyquist/internal/nyquistpluginsscanner.cpp b/src/effects/nyquist/internal/nyquistpluginsscanner.cpp
+index 9e33bd4..dd3b44c 100644
+--- a/src/effects/nyquist/internal/nyquistpluginsscanner.cpp
++++ b/src/effects/nyquist/internal/nyquistpluginsscanner.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "nyquistpluginsscanner.h"
+ 
+ #include "au3-effects/EffectBase.h" // NYQUIST_PROMPT_ID
+diff --git a/src/importexport/export/tests/metadataroundtrip_tests.cpp b/src/importexport/export/tests/metadataroundtrip_tests.cpp
+index 7099ed2..1974f0a 100644
+--- a/src/importexport/export/tests/metadataroundtrip_tests.cpp
++++ b/src/importexport/export/tests/metadataroundtrip_tests.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <gtest/gtest.h>
+ 
+ #include <QTemporaryDir>
+diff --git a/src/importexport/export/view/channelmappingtableviewmodel.cpp b/src/importexport/export/view/channelmappingtableviewmodel.cpp
+index dcb8fd6..7d45c69 100644
+--- a/src/importexport/export/view/channelmappingtableviewmodel.cpp
++++ b/src/importexport/export/view/channelmappingtableviewmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "channelmappingtableviewmodel.h"
+ 
+diff --git a/src/importexport/import/internal/au3/tempodetection.cpp b/src/importexport/import/internal/au3/tempodetection.cpp
+index baa58b6..b994392 100644
+--- a/src/importexport/import/internal/au3/tempodetection.cpp
++++ b/src/importexport/import/internal/au3/tempodetection.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "tempodetection.h"
+ 
+diff --git a/src/playback/internal/playbackconfiguration.cpp b/src/playback/internal/playbackconfiguration.cpp
+index ad4ca4a..2f047fa 100644
+--- a/src/playback/internal/playbackconfiguration.cpp
++++ b/src/playback/internal/playbackconfiguration.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/settings.h"
+ 
+diff --git a/src/playback/view/common/playbackstatemodel.cpp b/src/playback/view/common/playbackstatemodel.cpp
+index 8e37682..3e3034d 100644
+--- a/src/playback/view/common/playbackstatemodel.cpp
++++ b/src/playback/view/common/playbackstatemodel.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include "playbackstatemodel.h"
+ 
+ using namespace au::playback;
+diff --git a/src/playback/view/panels/playbackmeterpanelmodel.cpp b/src/playback/view/panels/playbackmeterpanelmodel.cpp
+index fe63f53..5812ca7 100644
+--- a/src/playback/view/panels/playbackmeterpanelmodel.cpp
++++ b/src/playback/view/panels/playbackmeterpanelmodel.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "playbackmeterpanelmodel.h"
+ 
+ #include "playback/playbacktypes.h"
+diff --git a/src/playback/view/toolbars/playbacktoolbarlevelitem.cpp b/src/playback/view/toolbars/playbacktoolbarlevelitem.cpp
+index 9ad7288..b29ccaa 100644
+--- a/src/playback/view/toolbars/playbacktoolbarlevelitem.cpp
++++ b/src/playback/view/toolbars/playbacktoolbarlevelitem.cpp
+@@ -19,6 +19,7 @@
+  * You should have received a copy of the GNU General Public License
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
++#include <algorithm>
+ #include "playbacktoolbarlevelitem.h"
+ 
+ #include <QVariantMap>
+diff --git a/src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp b/src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp
+index 3cbbf91..a39e744 100644
+--- a/src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp
++++ b/src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp
+@@ -20,6 +20,7 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "commonaudioapiconfigurationmodel.h"
+ 
+diff --git a/src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp b/src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp
+index b8859d3..28df893 100644
+--- a/src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp
++++ b/src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "editpreferencesmodel.h"
+ 
+diff --git a/src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp b/src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp
+index a127c6e..dee762a 100644
+--- a/src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp
++++ b/src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp
+@@ -19,6 +19,7 @@
+  * You should have received a copy of the GNU General Public License
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
++#include <algorithm>
+ #include "generalpreferencesmodel.h"
+ 
+ #include "languages/languageserrors.h"
+diff --git a/src/preferences/qml/Audacity/Preferences/musicpreferencesmodel.cpp b/src/preferences/qml/Audacity/Preferences/musicpreferencesmodel.cpp
+index c70fc42..2076834 100644
+--- a/src/preferences/qml/Audacity/Preferences/musicpreferencesmodel.cpp
++++ b/src/preferences/qml/Audacity/Preferences/musicpreferencesmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "musicpreferencesmodel.h"
+ 
+ namespace au::appshell {
+diff --git a/src/project/internal/projectactionscontroller.cpp b/src/project/internal/projectactionscontroller.cpp
+index bd6f997..f42c0ca 100644
+--- a/src/project/internal/projectactionscontroller.cpp
++++ b/src/project/internal/projectactionscontroller.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "projectactionscontroller.h"
+ 
+diff --git a/src/project/tests/testtools.h b/src/project/tests/testtools.h
+index f8bfbea..72d6093 100644
+--- a/src/project/tests/testtools.h
++++ b/src/project/tests/testtools.h
+@@ -4,6 +4,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <fstream>
+ #include <string>
+ #include <iostream>
+diff --git a/src/projectscene/internal/projectviewstate.cpp b/src/projectscene/internal/projectviewstate.cpp
+index 3495fd3..f182010 100644
+--- a/src/projectscene/internal/projectviewstate.cpp
++++ b/src/projectscene/internal/projectviewstate.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include <memory>
+ 
+ #include <QEvent>
+diff --git a/src/projectscene/view/historypanel/historypanelmodel.cpp b/src/projectscene/view/historypanel/historypanelmodel.cpp
+index b98e5f0..81aed12 100644
+--- a/src/projectscene/view/historypanel/historypanelmodel.cpp
++++ b/src/projectscene/view/historypanel/historypanelmodel.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include "historypanelmodel.h"
+ 
+ using namespace au::projectscene;
+diff --git a/src/projectscene/view/timeline/playregioncontroller.cpp b/src/projectscene/view/timeline/playregioncontroller.cpp
+index a956eb9..c1431df 100644
+--- a/src/projectscene/view/timeline/playregioncontroller.cpp
++++ b/src/projectscene/view/timeline/playregioncontroller.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "playregioncontroller.h"
+ 
+ #include <cmath>
+diff --git a/src/projectscene/view/timeline/timeformat.cpp b/src/projectscene/view/timeline/timeformat.cpp
+index bae6c17..baa049b 100644
+--- a/src/projectscene/view/timeline/timeformat.cpp
++++ b/src/projectscene/view/timeline/timeformat.cpp
+@@ -4,6 +4,7 @@
+ 
+ **********************************************************************/
+ 
++#include <algorithm>
+ #include <vector>
+ #include "timeformat.h"
+ 
+diff --git a/src/projectscene/view/timeline/timelinecontext.cpp b/src/projectscene/view/timeline/timelinecontext.cpp
+index 79ab53f..af90b4b 100644
+--- a/src/projectscene/view/timeline/timelinecontext.cpp
++++ b/src/projectscene/view/timeline/timelinecontext.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include "timelinecontext.h"
+ 
+ #include <QWheelEvent>
+diff --git a/src/projectscene/view/toolbars/audiosetupcontextmenumodel.cpp b/src/projectscene/view/toolbars/audiosetupcontextmenumodel.cpp
+index 53aec79..c58c017 100644
+--- a/src/projectscene/view/toolbars/audiosetupcontextmenumodel.cpp
++++ b/src/projectscene/view/toolbars/audiosetupcontextmenumodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "audiosetupcontextmenumodel.h"
+ 
+ #include "framework/global/containers.h"
+diff --git a/src/projectscene/view/trackruler/dblinearbaseruler.cpp b/src/projectscene/view/trackruler/dblinearbaseruler.cpp
+index 657c177..0124afe 100644
+--- a/src/projectscene/view/trackruler/dblinearbaseruler.cpp
++++ b/src/projectscene/view/trackruler/dblinearbaseruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include <iomanip>
+ 
+diff --git a/src/projectscene/view/trackruler/dblinearmonoruler.cpp b/src/projectscene/view/trackruler/dblinearmonoruler.cpp
+index 4ff4d36..b28aa0e 100644
+--- a/src/projectscene/view/trackruler/dblinearmonoruler.cpp
++++ b/src/projectscene/view/trackruler/dblinearmonoruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/realfn.h"
+ #include "framework/global/types/ratio.h"
+diff --git a/src/projectscene/view/trackruler/dblinearstereoruler.cpp b/src/projectscene/view/trackruler/dblinearstereoruler.cpp
+index 2c0eee4..4830422 100644
+--- a/src/projectscene/view/trackruler/dblinearstereoruler.cpp
++++ b/src/projectscene/view/trackruler/dblinearstereoruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/realfn.h"
+ #include "framework/global/types/ratio.h"
+diff --git a/src/projectscene/view/trackruler/dblogbaseruler.cpp b/src/projectscene/view/trackruler/dblogbaseruler.cpp
+index 1421e8b..61124bd 100644
+--- a/src/projectscene/view/trackruler/dblogbaseruler.cpp
++++ b/src/projectscene/view/trackruler/dblogbaseruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include <iomanip>
+ 
+diff --git a/src/projectscene/view/trackruler/dblogmonoruler.cpp b/src/projectscene/view/trackruler/dblogmonoruler.cpp
+index d90a2ba..ec661b3 100644
+--- a/src/projectscene/view/trackruler/dblogmonoruler.cpp
++++ b/src/projectscene/view/trackruler/dblogmonoruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/realfn.h"
+ 
+diff --git a/src/projectscene/view/trackruler/dblogstereoruler.cpp b/src/projectscene/view/trackruler/dblogstereoruler.cpp
+index 0e9be7c..cefe492 100644
+--- a/src/projectscene/view/trackruler/dblogstereoruler.cpp
++++ b/src/projectscene/view/trackruler/dblogstereoruler.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/realfn.h"
+ 
+diff --git a/src/projectscene/view/trackruler/linearbaseruler.cpp b/src/projectscene/view/trackruler/linearbaseruler.cpp
+index 2952df8..493a78f 100644
+--- a/src/projectscene/view/trackruler/linearbaseruler.cpp
++++ b/src/projectscene/view/trackruler/linearbaseruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include <cassert>
+ #include <iomanip>
+diff --git a/src/projectscene/view/trackruler/linearmonoruler.cpp b/src/projectscene/view/trackruler/linearmonoruler.cpp
+index 78cd916..b0556d2 100644
+--- a/src/projectscene/view/trackruler/linearmonoruler.cpp
++++ b/src/projectscene/view/trackruler/linearmonoruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/realfn.h"
+ 
+diff --git a/src/projectscene/view/trackruler/linearstereoruler.cpp b/src/projectscene/view/trackruler/linearstereoruler.cpp
+index 27e5ed2..f5ed3a2 100644
+--- a/src/projectscene/view/trackruler/linearstereoruler.cpp
++++ b/src/projectscene/view/trackruler/linearstereoruler.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/realfn.h"
+ 
+diff --git a/src/projectscene/view/trackruler/trackrulermodel.cpp b/src/projectscene/view/trackruler/trackrulermodel.cpp
+index 0114237..72bb64a 100644
+--- a/src/projectscene/view/trackruler/trackrulermodel.cpp
++++ b/src/projectscene/view/trackruler/trackrulermodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "trackedit/dom/track.h"
+ #include "projectscene/view/trackruler/linearstereoruler.h"
+diff --git a/src/projectscene/view/tracksitemsview/au3/WaveformPainter.cpp b/src/projectscene/view/tracksitemsview/au3/WaveformPainter.cpp
+index 344a9cb..9f67ecc 100644
+--- a/src/projectscene/view/tracksitemsview/au3/WaveformPainter.cpp
++++ b/src/projectscene/view/tracksitemsview/au3/WaveformPainter.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include <QImage>
+ 
+diff --git a/src/projectscene/view/tracksitemsview/au3/samplespainter.cpp b/src/projectscene/view/tracksitemsview/au3/samplespainter.cpp
+index 9c6725d..f041cf1 100644
+--- a/src/projectscene/view/tracksitemsview/au3/samplespainter.cpp
++++ b/src/projectscene/view/tracksitemsview/au3/samplespainter.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "samplespainter.h"
+ 
+diff --git a/src/projectscene/view/tracksitemsview/au3/samplespainterutils.cpp b/src/projectscene/view/tracksitemsview/au3/samplespainterutils.cpp
+index d65d7af..ba39963 100644
+--- a/src/projectscene/view/tracksitemsview/au3/samplespainterutils.cpp
++++ b/src/projectscene/view/tracksitemsview/au3/samplespainterutils.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "samplespainterutils.h"
+ 
+diff --git a/src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp b/src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp
+index 4c1afd4..205f243 100644
+--- a/src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp
++++ b/src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "clipcontextmenumodel.h"
+ 
+ #include "spectrogram/spectrogramtypes.h"
+diff --git a/src/projectscene/view/tracksitemsview/dropcontroller.cpp b/src/projectscene/view/tracksitemsview/dropcontroller.cpp
+index 420e956..df16cb6 100644
+--- a/src/projectscene/view/tracksitemsview/dropcontroller.cpp
++++ b/src/projectscene/view/tracksitemsview/dropcontroller.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <vector>
+ #include "dropcontroller.h"
+ 
+diff --git a/src/projectscene/view/tracksitemsview/selectionviewcontroller.cpp b/src/projectscene/view/tracksitemsview/selectionviewcontroller.cpp
+index 1acc158..c9c273e 100644
+--- a/src/projectscene/view/tracksitemsview/selectionviewcontroller.cpp
++++ b/src/projectscene/view/tracksitemsview/selectionviewcontroller.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include <QGuiApplication>
+ 
+diff --git a/src/projectscene/view/tracksitemsview/trackclipslistmodel.cpp b/src/projectscene/view/tracksitemsview/trackclipslistmodel.cpp
+index 94fd624..9da7dab 100644
+--- a/src/projectscene/view/tracksitemsview/trackclipslistmodel.cpp
++++ b/src/projectscene/view/tracksitemsview/trackclipslistmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "trackclipslistmodel.h"
+ 
+ #include "global/realfn.h"
+diff --git a/src/projectscene/view/tracksitemsview/tracklabelslistmodel.cpp b/src/projectscene/view/tracksitemsview/tracklabelslistmodel.cpp
+index 9b91d2c..403be79 100644
+--- a/src/projectscene/view/tracksitemsview/tracklabelslistmodel.cpp
++++ b/src/projectscene/view/tracksitemsview/tracklabelslistmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "tracklabelslistmodel.h"
+ 
+ #include "global/async/async.h"
+diff --git a/src/projectscene/view/tracksitemsview/viewtrackslistmodel.cpp b/src/projectscene/view/tracksitemsview/viewtrackslistmodel.cpp
+index f58fa9b..52790e7 100644
+--- a/src/projectscene/view/tracksitemsview/viewtrackslistmodel.cpp
++++ b/src/projectscene/view/tracksitemsview/viewtrackslistmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "viewtrackslistmodel.h"
+ 
+diff --git a/src/projectscene/view/tracksitemsview/waveview.cpp b/src/projectscene/view/tracksitemsview/waveview.cpp
+index 9aaa007..2a4f941 100644
+--- a/src/projectscene/view/tracksitemsview/waveview.cpp
++++ b/src/projectscene/view/tracksitemsview/waveview.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "waveview.h"
+ 
+diff --git a/src/projectscene/view/trackspanel/paneltrackslistmodel.cpp b/src/projectscene/view/trackspanel/paneltrackslistmodel.cpp
+index 451a10f..98471b6 100644
+--- a/src/projectscene/view/trackspanel/paneltrackslistmodel.cpp
++++ b/src/projectscene/view/trackspanel/paneltrackslistmodel.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "paneltrackslistmodel.h"
+ 
+diff --git a/src/projectscene/view/trackspanel/realtimeeffectlistmodel.cpp b/src/projectscene/view/trackspanel/realtimeeffectlistmodel.cpp
+index 523bae3..75cc591 100644
+--- a/src/projectscene/view/trackspanel/realtimeeffectlistmodel.cpp
++++ b/src/projectscene/view/trackspanel/realtimeeffectlistmodel.cpp
+@@ -2,6 +2,7 @@
+  * Audacity: A Digital Audio Editor
+  */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "framework/global/types/translatablestring.h"
+ #include "framework/global/defer.h"
+diff --git a/src/projectscene/view/trackspanel/trackcontextmenumodel.cpp b/src/projectscene/view/trackspanel/trackcontextmenumodel.cpp
+index 3222ac8..5da90c9 100644
+--- a/src/projectscene/view/trackspanel/trackcontextmenumodel.cpp
++++ b/src/projectscene/view/trackspanel/trackcontextmenumodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "trackcontextmenumodel.h"
+ #include "trackedit/dom/track.h"
+ 
+diff --git a/src/projectscene/view/trackspanel/wavetrackitem.cpp b/src/projectscene/view/trackspanel/wavetrackitem.cpp
+index 2378b37..b19319d 100644
+--- a/src/projectscene/view/trackspanel/wavetrackitem.cpp
++++ b/src/projectscene/view/trackspanel/wavetrackitem.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include "wavetrackitem.h"
+ 
+ #include <QMetaType>
+diff --git a/src/record/internal/au3/au3record.cpp b/src/record/internal/au3/au3record.cpp
+index c20f63b..8136f87 100644
+--- a/src/record/internal/au3/au3record.cpp
++++ b/src/record/internal/au3/au3record.cpp
+@@ -2,6 +2,7 @@
+ * Audacity: A Digital Audio Editor
+ */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "au3record.h"
+ #include "au3-strings/TranslatableString.h"
+diff --git a/src/record/internal/recordcontroller.cpp b/src/record/internal/recordcontroller.cpp
+index 01ba136..2f9698e 100644
+--- a/src/record/internal/recordcontroller.cpp
++++ b/src/record/internal/recordcontroller.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include <vector>
+ #include "recordcontroller.h"
+ 
+diff --git a/src/shared/tests/axisticks_tests.cpp b/src/shared/tests/axisticks_tests.cpp
+index f32c154..0a2bc53 100644
+--- a/src/shared/tests/axisticks_tests.cpp
++++ b/src/shared/tests/axisticks_tests.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "shared/axis/axisticks.h"
+ 
+ #include "framework/global/types/number.h"
+diff --git a/src/spectrogram/internal/au3/SpectrumCache.cpp b/src/spectrogram/internal/au3/SpectrumCache.cpp
+index 23d84fd..ae85c3b 100644
+--- a/src/spectrogram/internal/au3/SpectrumCache.cpp
++++ b/src/spectrogram/internal/au3/SpectrumCache.cpp
+@@ -2,6 +2,7 @@
+  * Audacity: A Digital Audio Editor
+  */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "SpectrumCache.h"
+ #include "./au3spectrogramsettings.h"
+diff --git a/src/spectrogram/internal/au3/au3peakfinder.cpp b/src/spectrogram/internal/au3/au3peakfinder.cpp
+index 368c887..afae06e 100644
+--- a/src/spectrogram/internal/au3/au3peakfinder.cpp
++++ b/src/spectrogram/internal/au3/au3peakfinder.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "au3peakfinder.h"
+ 
+diff --git a/src/spectrogram/internal/au3/au3spectrogramclipchannelpainter.cpp b/src/spectrogram/internal/au3/au3spectrogramclipchannelpainter.cpp
+index 15bc797..8a7c794 100644
+--- a/src/spectrogram/internal/au3/au3spectrogramclipchannelpainter.cpp
++++ b/src/spectrogram/internal/au3/au3spectrogramclipchannelpainter.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "au3spectrogramclipchannelpainter.h"
+ #include "./au3spectrogramsettings.h"
+ #include "./SpectrumCache.h"
+diff --git a/src/spectrogram/internal/clipparameters.cpp b/src/spectrogram/internal/clipparameters.cpp
+index 87eee49..93029ea 100644
+--- a/src/spectrogram/internal/clipparameters.cpp
++++ b/src/spectrogram/internal/clipparameters.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "clipparameters.h"
+ #include "spectrogramutils.h"
+ 
+diff --git a/src/spectrogram/internal/frequencyselectioncontroller.cpp b/src/spectrogram/internal/frequencyselectioncontroller.cpp
+index c244c68..f1f473b 100644
+--- a/src/spectrogram/internal/frequencyselectioncontroller.cpp
++++ b/src/spectrogram/internal/frequencyselectioncontroller.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "frequencyselectioncontroller.h"
+ 
+ #include "ifrequencyselectionrestorer.h"
+diff --git a/src/spectrogram/internal/spectrogramcolors.cpp b/src/spectrogram/internal/spectrogramcolors.cpp
+index df2c8d3..0ab2bc8 100644
+--- a/src/spectrogram/internal/spectrogramcolors.cpp
++++ b/src/spectrogram/internal/spectrogramcolors.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "internal/spectrogramcolors.h"
+ #include "internal/roseuscolormaps.h"
+ #include "internal/spectrogramcolordefinitions.h"
+diff --git a/src/spectrogram/internal/spectrogramutils.cpp b/src/spectrogram/internal/spectrogramutils.cpp
+index 64f436d..ca8b793 100644
+--- a/src/spectrogram/internal/spectrogramutils.cpp
++++ b/src/spectrogram/internal/spectrogramutils.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "spectrogramutils.h"
+ #include "ispectrogramconfiguration.h"
+diff --git a/src/spectrogram/spectrogramtypes.cpp b/src/spectrogram/spectrogramtypes.cpp
+index 3485dc5..6439738 100644
+--- a/src/spectrogram/spectrogramtypes.cpp
++++ b/src/spectrogram/spectrogramtypes.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "spectrogramtypes.h"
+ #include "shared/axis/numberscale.h"
+ 
+diff --git a/src/spectrogram/view/clipchannelspectrogramview.cpp b/src/spectrogram/view/clipchannelspectrogramview.cpp
+index 285df34..eb7dffe 100644
+--- a/src/spectrogram/view/clipchannelspectrogramview.cpp
++++ b/src/spectrogram/view/clipchannelspectrogramview.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "./clipchannelspectrogramview.h"
+ #include "framework/global/types/number.h"
+ 
+diff --git a/src/spectrogram/view/spectrogramchannelrulermodel.cpp b/src/spectrogram/view/spectrogramchannelrulermodel.cpp
+index a5160cb..24d9d97 100644
+--- a/src/spectrogram/view/spectrogramchannelrulermodel.cpp
++++ b/src/spectrogram/view/spectrogramchannelrulermodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "spectrogramchannelrulermodel.h"
+ 
+diff --git a/src/trackedit/internal/au3/au3interactionutils.cpp b/src/trackedit/internal/au3/au3interactionutils.cpp
+index 4c3c5db..feed1be 100644
+--- a/src/trackedit/internal/au3/au3interactionutils.cpp
++++ b/src/trackedit/internal/au3/au3interactionutils.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "au3interactionutils.h"
+ 
+diff --git a/src/trackedit/internal/au3/au3selectioncontroller.cpp b/src/trackedit/internal/au3/au3selectioncontroller.cpp
+index e7428b2..62409c0 100644
+--- a/src/trackedit/internal/au3/au3selectioncontroller.cpp
++++ b/src/trackedit/internal/au3/au3selectioncontroller.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "au3selectioncontroller.h"
+ 
+ #include "global/containers.h"
+diff --git a/src/trackedit/internal/deletebehavioronboardingscenario.cpp b/src/trackedit/internal/deletebehavioronboardingscenario.cpp
+index ac7288b..14b1a90 100644
+--- a/src/trackedit/internal/deletebehavioronboardingscenario.cpp
++++ b/src/trackedit/internal/deletebehavioronboardingscenario.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "deletebehavioronboardingscenario.h"
+ 
+ namespace au::trackedit {
+diff --git a/src/trackedit/internal/trackeditoperationcontroller.cpp b/src/trackedit/internal/trackeditoperationcontroller.cpp
+index b6f88f4..14c988a 100644
+--- a/src/trackedit/internal/trackeditoperationcontroller.cpp
++++ b/src/trackedit/internal/trackeditoperationcontroller.cpp
+@@ -2,6 +2,7 @@
+  * Audacity: A Digital Audio Editor
+  */
+ 
++#include <algorithm>
+ #include <vector>
+ #include "trackeditoperationcontroller.h"
+ 
+diff --git a/src/trackedit/trackeditutils.cpp b/src/trackedit/trackeditutils.cpp
+index e85c6c3..5d8482b 100644
+--- a/src/trackedit/trackeditutils.cpp
++++ b/src/trackedit/trackeditutils.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include <vector>
+ #include "trackeditutils.h"
+ 
+diff --git a/src/uicomponents/components/bpmmodel.cpp b/src/uicomponents/components/bpmmodel.cpp
+index be51242..d871a48 100644
+--- a/src/uicomponents/components/bpmmodel.cpp
++++ b/src/uicomponents/components/bpmmodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "bpmmodel.h"
+ 
+ #include "internal/numeric/numericformatter.h"
+diff --git a/src/uicomponents/components/internal/numeric/beatsformatter.cpp b/src/uicomponents/components/internal/numeric/beatsformatter.cpp
+index 34f5944..438bbe3 100644
+--- a/src/uicomponents/components/internal/numeric/beatsformatter.cpp
++++ b/src/uicomponents/components/internal/numeric/beatsformatter.cpp
+@@ -1,6 +1,7 @@
+ /*
+ * Audacity: A Digital Audio Editor
+ */
++#include <algorithm>
+ #include "beatsformatter.h"
+ 
+ #include <cstdio>
+diff --git a/src/uicomponents/components/tablesortfilterproxymodel.cpp b/src/uicomponents/components/tablesortfilterproxymodel.cpp
+index b7b70f2..324f6af 100644
+--- a/src/uicomponents/components/tablesortfilterproxymodel.cpp
++++ b/src/uicomponents/components/tablesortfilterproxymodel.cpp
+@@ -1,6 +1,7 @@
+ /*
+  * Audacity: A Digital Audio Editor
+  */
++#include <algorithm>
+ #include "tablesortfilterproxymodel.h"
+ 
+ #include "framework/global/types/val.h"
+diff --git a/src/uicomponents/types/numerictypes.h b/src/uicomponents/types/numerictypes.h
+index 9b968ff..f8ba4bf 100644
+--- a/src/uicomponents/types/numerictypes.h
++++ b/src/uicomponents/types/numerictypes.h
+@@ -3,6 +3,7 @@
+ */
+ #pragma once
+ 
++#include <algorithm>
+ #include <vector>
+ #include <QString>
+ 
