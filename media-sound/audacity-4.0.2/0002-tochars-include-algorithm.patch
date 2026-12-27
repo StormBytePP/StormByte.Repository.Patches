@@ -1,0 +1,10 @@
+--- a/au3/libraries/au3-string-utils/ToChars.cpp
++++ b/au3/libraries/au3-string-utils/ToChars.cpp
+@@ -10,6 +10,7 @@
+ 
+ #include "ToChars.h"
+ 
++#include <algorithm>
+ #include <array>
+ #include <cmath>
+ #include <cstdint>
