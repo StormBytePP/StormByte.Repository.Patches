@@ -1,0 +1,56 @@
+diff --git a/muse_deps/recipes/loop-tempo-estimator/patch/0001-ltedsp-include-vector.patch b/b/muse_deps/recipes/loop-tempo-estimator/patch/0001-ltedsp-include-vector.patch
+new file mode 100644
+index 0000000..d082bad
+--- /dev/null
++++ b/muse_deps/recipes/loop-tempo-estimator/patch/0001-ltedsp-include-vector.patch
+@@ -0,0 +1,10 @@
++--- a/source/LteDsp.h
+++++ b/source/LteDsp.h
++@@ -26,6 +26,7 @@
++ #pragma once
++ 
++ #include <functional>
+++#include <vector>
++ 
++ namespace LTE
++ {
+diff --git a/muse_deps/recipes/loop-tempo-estimator/spec.cmake b/b/muse_deps/recipes/loop-tempo-estimator/spec.cmake
+index 31dc1d3..b51a45c 100644
+--- a/muse_deps/recipes/loop-tempo-estimator/spec.cmake
++++ b/muse_deps/recipes/loop-tempo-estimator/spec.cmake
+@@ -3,3 +3,7 @@ set(DEP_VERSION 0.0.5)
+ set(DEP_SOURCES
+     "loop-tempo-estimator|tarball|https://github.com/saintmatthieu/loop-tempo-estimator/releases/download/v0.0.5/loop-tempo-estimator-v0.0.5.tar.gz|e70f2356bbea1bcec3a77e26dddd87b1dd0d5f24c8aed6351aa9d6ec42a66be0"
+ )
++
++set(DEP_PATCHES
++    patch/0001-ltedsp-include-vector.patch
++)
+diff --git a/muse_deps/recipes/vst3sdk/patch/0001-threadchecker-include-exception.patch b/b/muse_deps/recipes/vst3sdk/patch/0001-threadchecker-include-exception.patch
+new file mode 100644
+index 0000000..71297d3
+--- /dev/null
++++ b/muse_deps/recipes/vst3sdk/patch/0001-threadchecker-include-exception.patch
+@@ -0,0 +1,10 @@
++--- a/source/common/threadchecker_linux.cpp
+++++ b/source/common/threadchecker_linux.cpp
++@@ -39,6 +39,7 @@
++ #if SMTG_OS_LINUX
++ 
++ #include <cstdio> 
+++#include <exception>
++ #include <pthread.h>
++ 
++ //------------------------------------------------------------------------
+diff --git a/muse_deps/recipes/vst3sdk/spec.cmake b/b/muse_deps/recipes/vst3sdk/spec.cmake
+index b84a261..8725b13 100644
+--- a/muse_deps/recipes/vst3sdk/spec.cmake
++++ b/muse_deps/recipes/vst3sdk/spec.cmake
+@@ -7,3 +7,7 @@ set(DEP_SOURCES
+     "pluginterfaces|tarball|https://github.com/steinbergmedia/vst3_pluginterfaces/archive/151ecde4d6ee1c457dcce848342b162461944fe6.tar.gz|e7bb5dc1701c2c136d0902d458533ef0fa9cf720c088f176659d017780ffda3a"
+     "public.sdk|tarball|https://github.com/steinbergmedia/vst3_public_sdk/archive/3fce096d6ee575479753f1aab23033d2e2ffdc6e.tar.gz|2915be92fa70eda43b99ee492957b9334ae7cc6156f26f25bda952fc34248408"
+ )
++
++set(DEP_PATCHES
++    public.sdk|patch/0001-threadchecker-include-exception.patch
++)
