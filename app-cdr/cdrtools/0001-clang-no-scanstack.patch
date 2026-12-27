@@ -1,0 +1,13 @@
+--- a/inc/avoffset.c
++++ b/inc/avoffset.c
+@@ -1,4 +1,9 @@
+ /* @(#)avoffset.c	1.35 17/08/01 Copyright 1987, 1995-2017 J. Schilling */
++/* Clang with -fcf-protection/-mshstk kills the stack walk before the
++ * generated header is closed. mconfig.h honours NO_SCANSTACK. */
++#if defined(__clang__)
++#define	NO_SCANSTACK
++#endif
+ #include <schily/mconfig.h>
+ #ifndef lint
+ static	UConst char sccsid[] =
+
