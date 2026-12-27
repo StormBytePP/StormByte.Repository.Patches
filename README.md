@@ -87,5 +87,6 @@ is the 3.7.8 fix with the header's new path, `au3/libraries/au3-utility/MemoryX.
 The 3.7.8 patch does not apply.
 It also needs the [ToChars algorithm patch](media-sound/audacity-4.0.2/0002-tochars-include-algorithm.patch), which includes `<algorithm>` so `std::copy` is declared under libc++.
 The [vector patch](media-sound/audacity-4.0.2/0003-include-vector.patch) includes `<vector>` in every file that uses `std::vector` without that header (547 files). Do not also keep `0003-audioiosequences-include-vector.patch`; this one replaces it.
+The [external dependency patch](media-sound/audacity-4.0.2/0004-external-deps-libcxx.patch) teaches the vst3sdk and loop-tempo-estimator recipes to apply their own libc++ fixes. Those trees are downloaded at configure time, so a direct source patch cannot reach them.
  Copy it into
 `/etc/portage/patches/media-sound/audacity-4.0.2/`.
