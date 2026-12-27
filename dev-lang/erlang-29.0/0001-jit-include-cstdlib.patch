@@ -1,0 +1,20 @@
+--- a/erts/emulator/beam/jit/beam_jit_common.hpp
++++ b/erts/emulator/beam/jit/beam_jit_common.hpp
+@@ -25,6 +25,7 @@
+ 
+ #include <asmjit/core.h>
+ 
++#include <cstdlib>
+ #include <string>
+ #include <vector>
+ #include <unordered_map>
+--- a/erts/emulator/beam/jit/arm/beam_asm.hpp
++++ b/erts/emulator/beam/jit/arm/beam_asm.hpp
+@@ -28,6 +28,7 @@
+ #include <functional>
+ #include <algorithm>
+ #include <cmath>
++#include <cstdlib>
+ 
+ #include <asmjit/a64.h>
+ 
