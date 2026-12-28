@@ -1,0 +1,32 @@
+libc++ does not declare errno or EINTR through the headers these
+translation units already include.
+--- a/lib/aio/aio.cpp
++++ b/lib/aio/aio.cpp
+@@ -3,6 +3,7 @@
+ #include "../libfilezilla/logger.hpp"
+ #include "../libfilezilla/util.hpp"
+ #include <cstdlib>
++#include <errno.h>
+ 
+ #ifdef FZ_WINDOWS
+ #include "../libfilezilla/glue/windows.hpp"
+--- a/lib/unix/poller.cpp
++++ b/lib/unix/poller.cpp
+@@ -7,6 +7,7 @@
+ #include "../libfilezilla/glue/unix.hpp"
+ #endif
+ #include <unistd.h>
++#include <errno.h>
+ 
+ namespace fz {
+ 
+--- a/lib/util.cpp
++++ b/lib/util.cpp
+@@ -5,6 +5,7 @@
+ #include <algorithm>
+ #include <cassert>
+ #include <stdlib.h>
++#include <errno.h>
+ #include <random>
+ 
+ #include <time.h>

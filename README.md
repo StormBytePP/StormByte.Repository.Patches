@@ -106,3 +106,5 @@ libc++ does not declare them through the headers these files already include.
 Copy it into `/etc/portage/patches/dev-libs/libfilezilla-0.60.1/` and rebuild with
 `emerge -1av =dev-libs/libfilezilla-0.60.1-r1`.
 
+The [errno patch](dev-libs/libfilezilla-0.60.1/0002-include-errno.patch) includes `<errno.h>` in `util.cpp`, `unix/poller.cpp` and `aio.cpp`. libc++ does not declare `errno` or `EINTR` through the headers those files already include. Apply it after `0001`.
+
