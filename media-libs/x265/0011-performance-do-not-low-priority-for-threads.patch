@@ -1,18 +1,6 @@
-From 668b11b58839dd8f4430d60b1cc9546ec1c0c1c2 Mon Sep 17 00:00:00 2001
-From: "David C. Manuelda" <StormByte@gmail.com>
-Date: Mon, 28 Dec 2026 19:38:28 +0100
-Subject: [PATCH] performance: do not low priority for threads
-
-Signed-off-by: David C. Manuelda <StormByte@gmail.com>
----
- source/common/threadpool.cpp | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/source/common/threadpool.cpp b/source/common/threadpool.cpp
-index 6bde73c1d..140445119 100644
---- a/source/common/threadpool.cpp
-+++ b/source/common/threadpool.cpp
-@@ -125,12 +125,6 @@ void WorkerThread::threadMain()
+--- a/common/threadpool.cpp	2026-12-28 19:45:54.626115440 +0100
++++ b/common/threadpool.cpp	2026-12-28 19:46:21.502995655 +0100
+@@ -126,12 +126,6 @@
  {
      THREAD_NAME("Worker", m_id);
  
@@ -25,6 +13,3 @@ index 6bde73c1d..140445119 100644
      m_pool.setCurrentThreadAffinity();
  
      sleepbitmap_t idBit = (sleepbitmap_t)1 << m_id;
--- 
-2.98.0
-
