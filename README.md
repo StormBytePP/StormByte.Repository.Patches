@@ -96,3 +96,13 @@ The [VST stub patch](media-sound/audacity-4.0.2/0006-vst-stub-include.patch) fix
 ## media-libs/libsbsms
 
 [0001-buffer-include-algorithm.patch](media-libs/libsbsms-2.3.0/0001-buffer-include-algorithm.patch) includes `<algorithm>` in `buffer.h`. The header uses `min` and `max` through `using namespace std`, which libc++ does not declare otherwise.
+
+## libfilezilla 0.60.1
+
+The [libc header patch](dev-libs/libfilezilla-0.60.1/0001-include-libc-headers.patch)
+includes `<cstdlib>` for `abort` / `std::abort` and `<stdlib.h>` for `realpath`.
+libc++ does not declare them through the headers these files already include.
+`aio.cpp` has the same missing `abort` and is included so the next file does not fail the same way.
+Copy it into `/etc/portage/patches/dev-libs/libfilezilla-0.60.1/` and rebuild with
+`emerge -1av =dev-libs/libfilezilla-0.60.1-r1`.
+

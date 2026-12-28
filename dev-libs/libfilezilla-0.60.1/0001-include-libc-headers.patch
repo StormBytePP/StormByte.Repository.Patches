@@ -1,0 +1,32 @@
+libc++ does not declare realpath or abort through the headers these
+files already include. libstdc++ often does, via <vector> and friends.
+--- a/lib/aio/aio.cpp
++++ b/lib/aio/aio.cpp
+@@ -2,6 +2,7 @@
+ #include "../libfilezilla/event_handler.hpp"
+ #include "../libfilezilla/logger.hpp"
+ #include "../libfilezilla/util.hpp"
++#include <cstdlib>
+ 
+ #ifdef FZ_WINDOWS
+ #include "../libfilezilla/glue/windows.hpp"
+--- a/lib/libfilezilla/nonowning_buffer.hpp
++++ b/lib/libfilezilla/nonowning_buffer.hpp
+@@ -2,6 +2,7 @@
+ #define LIBFILEZILLA_NONOWNING_BUFFER_HEADER
+ 
+ #include "buffer.hpp"
++#include <cstdlib>
+ 
+ /** \file
+ * \brief Declares fz::nonowning_buffer
+--- a/lib/local_filesys.cpp
++++ b/lib/local_filesys.cpp
+@@ -11,6 +11,7 @@
+ #else
+ #include <errno.h>
+ #include <limits.h>
++#include <stdlib.h>
+ #include <sys/fcntl.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
